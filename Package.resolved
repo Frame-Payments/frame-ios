@@ -1,5 +1,5 @@
 {
-  "originHash" : "3e9287f54ad34097c2d6cd4247c999b7ef8f9e09a4c68fa3d1e31afac3d9a875",
+  "originHash" : "91b78ff85242df1c025ad9d1894c6f47fbf941e990c77fbb9e43b7e20136c86a",
   "pins" : [
     {
       "identity" : "evervault-ios",
@@ -44,15 +44,6 @@
       "state" : {
         "revision" : "f2c27234d8df71673c03f8f22d780879c2e93784",
         "version" : "5.6.1"
-      }
-    },
-    {
-      "identity" : "quiltt-sdks",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/quiltt/quiltt-sdks",
-      "state" : {
-        "revision" : "5ed9fa8e8ed9aa35c0015915a74df31e844ba5b7",
-        "version" : "6.3.0"
       }
     },
     {

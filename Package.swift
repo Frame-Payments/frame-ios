@@ -24,7 +24,6 @@ let package = Package(
         .package(id: "swift.proveauth", from: "6.10.2"),
         .package(url: "https://github.com/fingerprintjs/fingerprint-ios", from: "4.2.0"),
         .package(url: "https://github.com/plaid/plaid-ios", from: "5.6.0"),
-        .package(url: "https://github.com/quiltt/quiltt-sdks", from: "6.3.0"),
         .package(url: "https://github.com/marmelroy/PhoneNumberKit.git", from: "4.0.0"),
         // Persona Inquiry SDK v2 (dynamic-flow). Used by FrameOnboarding for government-ID
         // identity verification when the applicant has no SSN. SPM product is
@@ -51,9 +50,9 @@ let package = Package(
                     .target(name: "Frame"),
                     .product(name: "ProveAuth", package: "swift.proveauth", condition: .when(platforms: [.iOS])),
                     .product(name: "LinkKit", package: "plaid-ios", condition: .when(platforms: [.iOS])),
-                    .product(name: "QuilttConnector", package: "quiltt-sdks", condition: .when(platforms: [.iOS])),
                     .product(name: "PersonaInquirySDK2", package: "inquiry-ios-2", condition: .when(platforms: [.iOS]))
                 ],
+                exclude: ["Quiltt/LICENSE.txt"],
                 swiftSettings: [
                     .define("EXCLUDE_MACOS", .when(platforms: [.macOS]))
                 ]

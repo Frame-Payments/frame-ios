@@ -59,7 +59,7 @@ struct AddPayoutMethodView: View {
                 ) {
                     guard let presenter = UIApplication.shared.topViewController else { return }
                     Task {
-                        await onboardingContainerViewModel.openPlaidLink(from: presenter) {
+                        await onboardingContainerViewModel.openQuilttConnector(from: presenter) {
                             self.dismiss()
                         }
                     }

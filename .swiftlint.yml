@@ -1,6 +1,10 @@
 included:
   - Sources
 
+# Vendored Quiltt Connector (MIT) keeps upstream's undocumented public API.
+excluded:
+  - Sources/FrameOnboarding/Quiltt
+
 # Only enforce missing_docs; disable all default rules.
 only_rules:
   - missing_docs

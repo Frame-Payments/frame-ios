@@ -39,24 +39,24 @@ regeneration, so architectural notes belong there.
 
 ## Public API inventory
 
-**1714 public symbols** across 149 files in 2 modules.
+**1753 public symbols** across 153 files in 2 modules.
 
 | Kind | Count |
 |------|-------|
-| Classes | 72 |
-| Structs | 201 |
-| Enums | 73 |
-| Protocols | 5 |
+| Classes | 73 |
+| Structs | 204 |
+| Enums | 74 |
+| Protocols | 6 |
 | Actors | 1 |
-| Type aliases | 9 |
-| Initializers | 133 |
-| Methods | 303 |
-| Properties (var) | 270 |
-| Properties (let) | 337 |
-| Enum cases | 310 |
-| **Total** | **1714** |
+| Type aliases | 14 |
+| Initializers | 136 |
+| Methods | 306 |
+| Properties (var) | 281 |
+| Properties (let) | 344 |
+| Enum cases | 314 |
+| **Total** | **1753** |
 
-### `Frame` — 1536 public symbols
+### `Frame` — 1539 public symbols
 
 Core SDK: networking for every Frame API resource, checkout, cart, and deposit UI, theming, validation, and the Apple Pay surface.
 
@@ -242,9 +242,9 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-#### Networking/AccountEvents (143)
+#### Networking/AccountEvents (146)
 
-<details><summary><code>AccountEventCatalog.swift</code> — 141 symbols</summary>
+<details><summary><code>AccountEventCatalog.swift</code> — 144 symbols</summary>
 
 [`Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift`](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift)
 
@@ -378,19 +378,22 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `AccountEventDetail.personaProvider` | let | `let personaProvider =` | [192](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L192) |
 | `AccountEventDetail.plaidProvider` | let | `let plaidProvider =` | [194](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L194) |
 | `AccountEventDetail.plaidUserDismissed` | let | `let plaidUserDismissed =` | [196](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L196) |
-| `AccountEventDetail.billingAddressOnlyVerificationPath` | let | `let billingAddressOnlyVerificationPath =` | [198](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L198) |
-| `AccountEventDetail.payoutMethodSetAsPrimary` | let | `let payoutMethodSetAsPrimary =` | [200](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L200) |
-| `AccountEventDetail.payoutMethodManualACHPath` | let | `let payoutMethodManualACHPath =` | [202](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L202) |
-| `AccountEventDetail.payoutMethodAddStartedManualOrPlaid` | let | `let payoutMethodAddStartedManualOrPlaid =` | [204](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L204) |
-| `AccountEventDetail.onboardingBlockedNothingActionable` | let | `let onboardingBlockedNothingActionable =` | [206](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L206) |
-| `AccountEventDetail.stepUpAlreadyVerifiedShortCircuit` | let | `let stepUpAlreadyVerifiedShortCircuit =` | [208](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L208) |
-| `AccountEventDetail.stepUpCancelledByUser` | let | `let stepUpCancelledByUser =` | [210](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L210) |
-| `AccountEventDetail.stepUpCategoryTerminal` | let | `let stepUpCategoryTerminal =` | [212](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L212) |
-| `AccountEventDetail.stepUpCategoryReview` | let | `let stepUpCategoryReview =` | [214](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L214) |
-| `AccountEventDetail.stepUpCategoryRetriableWithNewData` | let | `let stepUpCategoryRetriableWithNewData =` | [216](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L216) |
-| `AccountEventDetail.stepUpCategoryStepUpEscalated` | let | `let stepUpCategoryStepUpEscalated =` | [218](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L218) |
-| `AccountEventDetail.stepUpCategoryTransientProviderError` | let | `let stepUpCategoryTransientProviderError =` | [220](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L220) |
-| `AccountEventDetail.onboardingCompletedApproved` | let | `let onboardingCompletedApproved =` | [222](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L222) |
+| `AccountEventDetail.quilttProvider` | let | `let quilttProvider =` | [198](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L198) |
+| `AccountEventDetail.quilttUserAborted` | let | `let quilttUserAborted =` | [200](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L200) |
+| `AccountEventDetail.quilttExitError` | let | `let quilttExitError =` | [202](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L202) |
+| `AccountEventDetail.billingAddressOnlyVerificationPath` | let | `let billingAddressOnlyVerificationPath =` | [204](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L204) |
+| `AccountEventDetail.payoutMethodSetAsPrimary` | let | `let payoutMethodSetAsPrimary =` | [206](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L206) |
+| `AccountEventDetail.payoutMethodManualACHPath` | let | `let payoutMethodManualACHPath =` | [208](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L208) |
+| `AccountEventDetail.payoutMethodAddStartedManualOrPlaid` | let | `let payoutMethodAddStartedManualOrPlaid =` | [210](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L210) |
+| `AccountEventDetail.onboardingBlockedNothingActionable` | let | `let onboardingBlockedNothingActionable =` | [212](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L212) |
+| `AccountEventDetail.stepUpAlreadyVerifiedShortCircuit` | let | `let stepUpAlreadyVerifiedShortCircuit =` | [214](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L214) |
+| `AccountEventDetail.stepUpCancelledByUser` | let | `let stepUpCancelledByUser =` | [216](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L216) |
+| `AccountEventDetail.stepUpCategoryTerminal` | let | `let stepUpCategoryTerminal =` | [218](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L218) |
+| `AccountEventDetail.stepUpCategoryReview` | let | `let stepUpCategoryReview =` | [220](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L220) |
+| `AccountEventDetail.stepUpCategoryRetriableWithNewData` | let | `let stepUpCategoryRetriableWithNewData =` | [222](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L222) |
+| `AccountEventDetail.stepUpCategoryStepUpEscalated` | let | `let stepUpCategoryStepUpEscalated =` | [224](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L224) |
+| `AccountEventDetail.stepUpCategoryTransientProviderError` | let | `let stepUpCategoryTransientProviderError =` | [226](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L226) |
+| `AccountEventDetail.onboardingCompletedApproved` | let | `let onboardingCompletedApproved =` | [228](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L228) |
 
 </details>
 
@@ -2775,7 +2778,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-### `FrameOnboarding` — 178 public symbols
+### `FrameOnboarding` — 214 public symbols
 
 Onboarding product: the capability-driven identity/payment verification flow, its screens, and the onboarding-only APIs (3DS, IDV, phone OTP, geocompliance).
 
@@ -2912,6 +2915,80 @@ Onboarding product: the capability-driven identity/payment verification flow, it
 | `PhoneOTPVerificationConfirmResponse.id` | let | `let id: String` | [37](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L37) |
 | `PhoneOTPVerificationConfirmResponse.status` | let | `let status: String` | [39](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L39) |
 | `PhoneOTPVerificationConfirmResponse.init` | init | `init (id: String, status: String, prefillStatus: String? = nil, profile: FrameObjects.AccountProfile? = nil)` | [51](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L51) |
+
+</details>
+
+#### Quiltt (36)
+
+<details><summary><code>QuilttConnector.swift</code> — 5 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnector.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `QuilttConnector` | class | `class QuilttConnector` | [7](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L7) |
+| `QuilttConnector.init` | init | `init ()` | [13](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L13) |
+| `QuilttConnector.authenticate` | func | `func authenticate(token: String)` | [17](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L17) |
+| `QuilttConnector.connect` | func | `func connect( config: QuilttConnectorConnectConfiguration, onEvent: ConnectorSDKOnEventCallback? = nil, onExit: ConnectorSDKOnEventExitCallback? = nil, onExitS…` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L21) |
+| `QuilttConnector.reconnect` | func | `func reconnect( config: QuilttConnectorReconnectConfiguration, onEvent: ConnectorSDKOnEventCallback? = nil, onExit: ConnectorSDKOnEventExitCallback? = nil, onE…` | [40](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L40) |
+
+</details>
+
+<details><summary><code>QuilttConnectorConfiguration.swift</code> — 16 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `QuilttConnectorConfiguration` | protocol | `protocol QuilttConnectorConfiguration` | [6](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L6) |
+| `QuilttConnectorConfiguration.themeMode` | var | `var themeMode: String?` | [15](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L15) |
+| `QuilttConnectorConnectConfiguration` | struct | `struct QuilttConnectorConnectConfiguration: QuilttConnectorConfiguration` | [18](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L18) |
+| `QuilttConnectorConnectConfiguration.connectorId` | var | `var connectorId: String` | [19](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L19) |
+| `QuilttConnectorConnectConfiguration.appLauncherUrl` | var | `var appLauncherUrl: String` | [20](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L20) |
+| `QuilttConnectorConnectConfiguration.connectionId` | var | `var connectionId: String?` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L21) |
+| `QuilttConnectorConnectConfiguration.institution` | var | `var institution: String?` | [22](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L22) |
+| `QuilttConnectorConnectConfiguration.themeMode` | var | `var themeMode: String?` | [23](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L23) |
+| `QuilttConnectorConnectConfiguration.init` | init | `init ( connectorId: String, appLauncherUrl: String, institution: String? = nil, themeMode: String? = nil )` | [24](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L24) |
+| `QuilttConnectorReconnectConfiguration` | struct | `struct QuilttConnectorReconnectConfiguration: QuilttConnectorConfiguration` | [37](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L37) |
+| `QuilttConnectorReconnectConfiguration.connectorId` | var | `var connectorId: String` | [38](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L38) |
+| `QuilttConnectorReconnectConfiguration.appLauncherUrl` | var | `var appLauncherUrl: String` | [39](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L39) |
+| `QuilttConnectorReconnectConfiguration.connectionId` | var | `var connectionId: String?` | [40](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L40) |
+| `QuilttConnectorReconnectConfiguration.institution` | var | `var institution: String?` | [41](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L41) |
+| `QuilttConnectorReconnectConfiguration.themeMode` | var | `var themeMode: String?` | [42](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L42) |
+| `QuilttConnectorReconnectConfiguration.init` | init | `init ( connectorId: String, appLauncherUrl: String, connectionId: String, themeMode: String? = nil )` | [44](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L44) |
+
+</details>
+
+<details><summary><code>QuilttConnectorEvent.swift</code> — 14 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `ConnectorSDKCallbackMetadata` | struct | `struct ConnectorSDKCallbackMetadata` | [3](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L3) |
+| `ConnectorSDKCallbackMetadata.connectorId` | let | `let connectorId: String` | [4](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L4) |
+| `ConnectorSDKCallbackMetadata.profileId` | let | `let profileId: String?` | [5](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L5) |
+| `ConnectorSDKCallbackMetadata.connectionId` | let | `let connectionId: String?` | [6](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L6) |
+| `ConnectorSDKOnEventCallback` | typealias | `typealias ConnectorSDKOnEventCallback = (ConnectorSDKEventType, ConnectorSDKCallbackMetadata)` | [9](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L9) |
+| `ConnectorSDKOnEventExitCallback` | typealias | `typealias ConnectorSDKOnEventExitCallback = (` | [11](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L11) |
+| `ConnectorSDKOnExitSuccessCallback` | typealias | `typealias ConnectorSDKOnExitSuccessCallback = (ConnectorSDKCallbackMetadata) -> Void` | [15](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L15) |
+| `ConnectorSDKOnExitAbortCallback` | typealias | `typealias ConnectorSDKOnExitAbortCallback = (ConnectorSDKCallbackMetadata) -> Void` | [16](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L16) |
+| `ConnectorSDKOnExitErrorCallback` | typealias | `typealias ConnectorSDKOnExitErrorCallback = (ConnectorSDKCallbackMetadata) -> Void` | [17](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L17) |
+| `ConnectorSDKEventType` | enum | `enum ConnectorSDKEventType: String` | [19](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L19) |
+| `ConnectorSDKEventType.Load` | case | `case Load =` | [20](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L20) |
+| `ConnectorSDKEventType.ExitSuccess` | case | `case ExitSuccess =` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L21) |
+| `ConnectorSDKEventType.ExitAbort` | case | `case ExitAbort =` | [22](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L22) |
+| `ConnectorSDKEventType.ExitError` | case | `case ExitError =` | [23](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L23) |
+
+</details>
+
+<details><summary><code>QuilttSdkVersion.swift</code> — 1 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift`](../Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `quilttSdkVersion` | let | `let quilttSdkVersion =` | [3](../Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift#L3) |
 
 </details>
 
