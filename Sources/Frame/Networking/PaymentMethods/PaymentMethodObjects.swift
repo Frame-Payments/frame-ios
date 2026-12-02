@@ -16,6 +16,8 @@ public class FrameObjects {
         case active
         /// The payment method has been blocked and cannot be used for transactions.
         case blocked
+        /// The payment method has been detached from its account.
+        case detached
     }
 
     /// The funding instrument type associated with a payment request.
@@ -32,6 +34,18 @@ public class FrameObjects {
         case checking
         /// A savings bank account.
         case savings
+    }
+
+    /// The verification state of a bank account linked through Quiltt.
+    public enum BankVerificationStatus: String, Codable, Sendable, Equatable {
+        /// The bank is linked and the GrailPay attach has not completed.
+        case pending
+        /// The attach was refused for now; a later account-verified event can still verify it.
+        case notVerified = "not_verified"
+        /// The bank is verified and can be elected as a payout method.
+        case verified
+        /// The bank can never be verified.
+        case unverifiable
     }
 
     /// A payment method resource representing a card or bank account saved in Frame.
@@ -58,6 +72,8 @@ public class FrameObjects {
         @Lenient public var ach: BankAccount?
         /// Current lifecycle status of the payment method.
         public let status: PaymentMethodStatus
+        /// Whether the payment method can be elected as the account's payout method.
+        @Lenient public var payoutEligible: Bool?
 
         /// Creates a ``PaymentMethod`` with all fields.
         ///
@@ -73,7 +89,8 @@ public class FrameObjects {
         ///   - card: Card details (required when `type` is `.card`).
         ///   - ach: Bank account details (required when `type` is `.ach`).
         ///   - status: Current lifecycle status.
-        public init(id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bool, card: PaymentCard? = nil, ach: BankAccount? = nil, status: PaymentMethodStatus) {
+        ///   - payoutEligible: Whether the payment method can be elected as the payout method.
+        public init(id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bool, card: PaymentCard? = nil, ach: BankAccount? = nil, status: PaymentMethodStatus, payoutEligible: Bool? = nil) {
             self.id = id
             self.customerId = customerId
             self.billing = billing
@@ -85,11 +102,13 @@ public class FrameObjects {
             self.card = card
             self.ach = ach
             self.status = status
+            self.payoutEligible = payoutEligible
         }
 
         enum CodingKeys: String, CodingKey {
             case id, billing, type, object, created, updated, livemode, card , ach, status
             case customerId = "customer_id"
+            case payoutEligible = "payout_eligible"
         }
     }
 
@@ -231,6 +250,8 @@ public class FrameObjects {
         @Lenient public var bankName: String?
         /// Last four digits of the bank account number.
         @Lenient public var lastFour: String?
+        /// Verification state of a bank linked through Quiltt. `nil` for banks linked through Plaid.
+        @Lenient public var bankVerificationStatus: BankVerificationStatus?
 
         /// Creates a ``BankAccount``.
         ///
@@ -240,12 +261,14 @@ public class FrameObjects {
         ///   - routingNumber: ABA routing number.
         ///   - bankName: Name of the bank or financial institution.
         ///   - lastFour: Last four digits of the account number.
-        public init(accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: String? = nil) {
+        ///   - bankVerificationStatus: Verification state of a bank linked through Quiltt.
+        public init(accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: String? = nil, bankVerificationStatus: BankVerificationStatus? = nil) {
             self.accountType = accountType
             self.accountNumber = accountNumber
             self.routingNumber = routingNumber
             self.bankName = bankName
             self.lastFour = lastFour
+            self.bankVerificationStatus = bankVerificationStatus
         }
 
         public enum CodingKeys: String, CodingKey {
@@ -254,6 +277,7 @@ public class FrameObjects {
             case routingNumber = "routing_number"
             case bankName = "bank_name"
             case lastFour = "last_four"
+            case bankVerificationStatus = "bank_verification_status"
         }
     }
 }

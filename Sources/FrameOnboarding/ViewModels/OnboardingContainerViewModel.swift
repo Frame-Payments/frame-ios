@@ -887,6 +887,99 @@ class OnboardingContainerViewModel: ObservableObject {
         }
     }
 
+    // Present the Quiltt Connector, or Plaid Link while the backend has Quiltt off for this account
+    func openQuilttConnector(from viewController: UIViewController, onSuccess: @escaping () -> Void) async {
+        guard let accountId else { return }
+        guard beginAction() else { return }
+        // The action stays active until the Connector's exit callback resolves the flow.
+        do {
+            let (session, error) = try await AccountsAPI.getBankLinkSession(accountId: accountId)
+            if case .serverError(_, let description)? = error, description.contains("bank_linking_unavailable") {
+                endAction()
+                await openPlaidLink(from: viewController, onSuccess: onSuccess)
+                return
+            }
+            reportError(error)
+            guard let session else {
+                if let error {
+                    AccountEventEmitter.emit(name: .bankLinkFailed, screen: .payoutMethod, detail: "\(error)")
+                }
+                endAction()
+                return
+            }
+            AccountEventEmitter.emit(name: .bankLinkStarted, screen: .payoutMethod, detail: AccountEventDetail.quilttProvider)
+            let connector = QuilttConnector()
+            connector.authenticate(token: session.sessionToken)
+            let config = QuilttConnectorConnectConfiguration(
+                connectorId: session.connectorId,
+                appLauncherUrl: Self.quilttAppLauncherUrl
+            )
+            let connectorWebView = connector.connect(
+                config: config,
+                onExitSuccess: { [weak self] metadata in
+                    Task { @MainActor in
+                        viewController.dismiss(animated: true)
+                        guard let self else { return }
+                        guard let connectionId = metadata.connectionId else {
+                            AccountEventEmitter.emit(name: .bankLinkFailed, screen: .payoutMethod, detail: AccountEventDetail.quilttExitError)
+                            self.endAction()
+                            return
+                        }
+                        self.endAction()
+                        await self.handleQuilttSuccess(connectionId: connectionId)
+                        onSuccess()
+                    }
+                },
+                onExitAbort: { [weak self] _ in
+                    Task { @MainActor in
+                        viewController.dismiss(animated: true)
+                        AccountEventEmitter.emit(name: .bankLinkCancelled, screen: .payoutMethod, detail: AccountEventDetail.quilttUserAborted)
+                        self?.endAction()
+                    }
+                },
+                onExitError: { [weak self] _ in
+                    Task { @MainActor in
+                        viewController.dismiss(animated: true)
+                        AccountEventEmitter.emit(name: .bankLinkFailed, screen: .payoutMethod, detail: AccountEventDetail.quilttExitError)
+                        self?.endAction()
+                    }
+                }
+            )
+            viewController.present(QuilttConnectorViewController(connectorWebView: connectorWebView), animated: true)
+        } catch let error {
+            endAction()
+            print(error)
+        }
+    }
+
+    // TODO(FRA-8535): Replace with the Universal Link domain once the backend confirms it.
+    private static let quilttAppLauncherUrl = "https://REPLACE-WITH-UNIVERSAL-LINK-DOMAIN"
+
+    // Attach the Connector's connection to the account. It stays unelected until payout_eligible is true
+    func handleQuilttSuccess(connectionId: String) async {
+        guard let accountId else { return }
+        guard beginAction() else { return }
+        defer { endAction() }
+        do {
+            let request = PaymentMethodRequest.ConnectBankPaymentMethodRequest(
+                account: accountId,
+                connectionId: connectionId
+            )
+            let (payoutMethod, error) = try await PaymentMethodsAPI.connectBankPaymentMethod(request: request)
+            if let error {
+                AccountEventEmitter.emit(name: .bankLinkFailed, screen: .payoutMethod, detail: "\(error)")
+            }
+            reportError(error)
+            if let payoutMethod {
+                AccountEventEmitter.emit(name: .bankLinkCompleted, screen: .payoutMethod, detail: AccountEventDetail.quilttProvider)
+                self.payoutMethods.append(payoutMethod)
+                self.clearAccountDetails()
+            }
+        } catch let error {
+            print(error)
+        }
+    }
+
     // Handle successful Plaid bank connection
     func handlePlaidSuccess(publicToken: String, plaidAccountId: String, institutionName: String?, subtype: String?) async {
         guard let accountId else { return }

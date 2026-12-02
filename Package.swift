@@ -52,6 +52,7 @@ let package = Package(
                     .product(name: "LinkKit", package: "plaid-ios", condition: .when(platforms: [.iOS])),
                     .product(name: "PersonaInquirySDK2", package: "inquiry-ios-2", condition: .when(platforms: [.iOS]))
                 ],
+                exclude: ["Quiltt/LICENSE.txt"],
                 swiftSettings: [
                     .define("EXCLUDE_MACOS", .when(platforms: [.macOS]))
                 ]

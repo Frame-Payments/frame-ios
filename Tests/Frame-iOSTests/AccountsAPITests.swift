@@ -405,4 +405,48 @@ final class AccountsAPITests: XCTestCase {
         let (result, error) = (try? await AccountsAPI.getPlaidLinkToken(accountId: "acc_123")) ?? (nil, nil)
         XCTAssertNil(result)
     }
+
+    func testGetBankLinkSessionForNewLink() async {
+        FrameNetworking.shared.asyncURLSession = session
+
+        let nilResult = try? await AccountsAPI.getBankLinkSession(accountId: "", paymentMethodId: nil).0
+        XCTAssertNil(nilResult)
+
+        let response = AccountResponses.BankLinkSessionResponse(sessionToken: "session-abc", connectorId: "connector-xyz", expiresAt: 1721010605, connectionId: nil)
+        do {
+            session.data = try FrameNetworking.shared.jsonEncoder.encode(response)
+            let (sessionResponse, _) = try await AccountsAPI.getBankLinkSession(accountId: "acc_123", paymentMethodId: nil)
+            XCTAssertEqual(sessionResponse?.sessionToken, "session-abc")
+            XCTAssertEqual(sessionResponse?.connectorId, "connector-xyz")
+            XCTAssertEqual(sessionResponse?.expiresAt, 1721010605)
+            XCTAssertNil(sessionResponse?.connectionId)
+            XCTAssertEqual(session.lastRequest?.url?.path, "/v1/accounts/acc_123/bank_link_session")
+            XCTAssertNil(session.lastRequest?.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems })
+        } catch {
+            XCTFail("Error should not be thrown: \(error)")
+        }
+    }
+
+    func testGetBankLinkSessionForReconnect() async {
+        FrameNetworking.shared.asyncURLSession = session
+
+        let response = AccountResponses.BankLinkSessionResponse(sessionToken: "session-abc", connectorId: "connector-xyz", expiresAt: 1721010605, connectionId: "conn_456")
+        do {
+            session.data = try FrameNetworking.shared.jsonEncoder.encode(response)
+            let (sessionResponse, _) = try await AccountsAPI.getBankLinkSession(accountId: "acc_123", paymentMethodId: "pm_123")
+            XCTAssertEqual(sessionResponse?.connectionId, "conn_456")
+            XCTAssertEqual(session.lastRequest?.url?.path, "/v1/accounts/acc_123/bank_link_session")
+            let query = session.lastRequest?.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems }
+            XCTAssertEqual(query?.first(where: { $0.name == "payment_method" })?.value, "pm_123")
+        } catch {
+            XCTFail("Error should not be thrown: \(error)")
+        }
+    }
+
+    func testGetBankLinkSessionNetworkError() async {
+        FrameNetworking.shared.asyncURLSession = session
+
+        let (result, _) = (try? await AccountsAPI.getBankLinkSession(accountId: "acc_123", paymentMethodId: nil)) ?? (nil, nil)
+        XCTAssertNil(result)
+    }
 }

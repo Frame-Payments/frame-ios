@@ -26,6 +26,7 @@ protocol PaymentMethodProtocol {
     static func blockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)
     static func unblockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)
     static func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)
+    static func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)
 
     //MARK: Methods using completionHandler
     static func getPaymentMethods(page: Int?, perPage: Int?, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError?) -> Void)
@@ -40,6 +41,7 @@ protocol PaymentMethodProtocol {
     static func blockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)
     static func unblockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)
     static func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)
+    static func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)
 }
 
 /// Manages the Payment Methods resource in the Frame Payments API.
@@ -296,8 +298,27 @@ public class PaymentMethodsAPI: PaymentMethodProtocol, @unchecked Sendable {
     ///
     /// - Parameter request: The ``PaymentMethodRequest/ConnectPlaidBankAccountRequest`` containing the Plaid link token and account details.
     /// - Returns: A tuple containing the created ``FrameObjects/PaymentMethod`` and an optional ``NetworkingError``.
+    @available(*, deprecated, message: "Use connectBankPaymentMethod(request:) with the Quiltt Connector instead.")
     public static func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?) {
         let endpoint = PaymentMethodEndpoints.connectPlaidBankAccount
+        let requestBody = try? FrameNetworking.shared.jsonEncoder.encode(request)
+
+        let (data, error) = try await FrameNetworking.shared.performDataTask(endpoint: endpoint, requestBody: requestBody)
+        if let data, let decodedResponse = decodeSessionPaymentMethod(data) {
+            return (decodedResponse, error)
+        } else {
+            return (nil, error)
+        }
+    }
+
+    /// Creates an ACH payment method from a bank linked through the Quiltt Connector.
+    ///
+    /// The returned payment method is pending verification and is not payout-eligible until
+    /// ``FrameObjects/PaymentMethod/payoutEligible`` is `true`.
+    /// - Parameter request: The ``PaymentMethodRequest/ConnectBankPaymentMethodRequest`` containing the account and Connector connection id.
+    /// - Returns: A tuple containing the created ``FrameObjects/PaymentMethod`` and an optional ``NetworkingError``.
+    public static func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?) {
+        let endpoint = PaymentMethodEndpoints.connectBankPaymentMethod
         let requestBody = try? FrameNetworking.shared.jsonEncoder.encode(request)
 
         let (data, error) = try await FrameNetworking.shared.performDataTask(endpoint: endpoint, requestBody: requestBody)
@@ -545,8 +566,27 @@ public class PaymentMethodsAPI: PaymentMethodProtocol, @unchecked Sendable {
     /// - Parameters:
     ///   - request: The ``PaymentMethodRequest/ConnectPlaidBankAccountRequest`` containing the Plaid link token and account details.
     ///   - completionHandler: Called with the created ``FrameObjects/PaymentMethod`` and an optional ``NetworkingError``.
+    @available(*, deprecated, message: "Use connectBankPaymentMethod(request:completionHandler:) with the Quiltt Connector instead.")
     public static func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void) {
         let endpoint = PaymentMethodEndpoints.connectPlaidBankAccount
+        let requestBody = try? FrameNetworking.shared.jsonEncoder.encode(request)
+
+        FrameNetworking.shared.performDataTask(endpoint: endpoint, requestBody: requestBody) { data, response, error in
+            if let data, let decodedResponse = decodeSessionPaymentMethod(data) {
+                completionHandler(decodedResponse, error)
+            } else {
+                completionHandler(nil, error)
+            }
+        }
+    }
+
+    /// Completion-handler variant of ``connectBankPaymentMethod(request:)``.
+    ///
+    /// - Parameters:
+    ///   - request: The ``PaymentMethodRequest/ConnectBankPaymentMethodRequest`` containing the account and Connector connection id.
+    ///   - completionHandler: Called with the created ``FrameObjects/PaymentMethod`` and an optional ``NetworkingError``.
+    public static func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void) {
+        let endpoint = PaymentMethodEndpoints.connectBankPaymentMethod
         let requestBody = try? FrameNetworking.shared.jsonEncoder.encode(request)
 
         FrameNetworking.shared.performDataTask(endpoint: endpoint, requestBody: requestBody) { data, response, error in

@@ -39,24 +39,24 @@ regeneration, so architectural notes belong there.
 
 ## Public API inventory
 
-**1696 public symbols** across 149 files in 2 modules.
+**1754 public symbols** across 153 files in 2 modules.
 
 | Kind | Count |
 |------|-------|
-| Classes | 72 |
-| Structs | 199 |
-| Enums | 72 |
-| Protocols | 5 |
+| Classes | 73 |
+| Structs | 204 |
+| Enums | 74 |
+| Protocols | 6 |
 | Actors | 1 |
-| Type aliases | 9 |
-| Initializers | 132 |
-| Methods | 299 |
-| Properties (var) | 268 |
-| Properties (let) | 333 |
-| Enum cases | 306 |
-| **Total** | **1696** |
+| Type aliases | 14 |
+| Initializers | 136 |
+| Methods | 306 |
+| Properties (var) | 281 |
+| Properties (let) | 344 |
+| Enum cases | 315 |
+| **Total** | **1754** |
 
-### `Frame` — 1518 public symbols
+### `Frame` — 1540 public symbols
 
 Core SDK: networking for every Frame API resource, checkout, cart, and deposit UI, theming, validation, and the Apple Pay surface.
 
@@ -242,9 +242,9 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-#### Networking/AccountEvents (143)
+#### Networking/AccountEvents (146)
 
-<details><summary><code>AccountEventCatalog.swift</code> — 141 symbols</summary>
+<details><summary><code>AccountEventCatalog.swift</code> — 144 symbols</summary>
 
 [`Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift`](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift)
 
@@ -378,19 +378,22 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `AccountEventDetail.personaProvider` | let | `let personaProvider =` | [192](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L192) |
 | `AccountEventDetail.plaidProvider` | let | `let plaidProvider =` | [194](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L194) |
 | `AccountEventDetail.plaidUserDismissed` | let | `let plaidUserDismissed =` | [196](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L196) |
-| `AccountEventDetail.billingAddressOnlyVerificationPath` | let | `let billingAddressOnlyVerificationPath =` | [198](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L198) |
-| `AccountEventDetail.payoutMethodSetAsPrimary` | let | `let payoutMethodSetAsPrimary =` | [200](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L200) |
-| `AccountEventDetail.payoutMethodManualACHPath` | let | `let payoutMethodManualACHPath =` | [202](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L202) |
-| `AccountEventDetail.payoutMethodAddStartedManualOrPlaid` | let | `let payoutMethodAddStartedManualOrPlaid =` | [204](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L204) |
-| `AccountEventDetail.onboardingBlockedNothingActionable` | let | `let onboardingBlockedNothingActionable =` | [206](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L206) |
-| `AccountEventDetail.stepUpAlreadyVerifiedShortCircuit` | let | `let stepUpAlreadyVerifiedShortCircuit =` | [208](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L208) |
-| `AccountEventDetail.stepUpCancelledByUser` | let | `let stepUpCancelledByUser =` | [210](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L210) |
-| `AccountEventDetail.stepUpCategoryTerminal` | let | `let stepUpCategoryTerminal =` | [212](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L212) |
-| `AccountEventDetail.stepUpCategoryReview` | let | `let stepUpCategoryReview =` | [214](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L214) |
-| `AccountEventDetail.stepUpCategoryRetriableWithNewData` | let | `let stepUpCategoryRetriableWithNewData =` | [216](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L216) |
-| `AccountEventDetail.stepUpCategoryStepUpEscalated` | let | `let stepUpCategoryStepUpEscalated =` | [218](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L218) |
-| `AccountEventDetail.stepUpCategoryTransientProviderError` | let | `let stepUpCategoryTransientProviderError =` | [220](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L220) |
-| `AccountEventDetail.onboardingCompletedApproved` | let | `let onboardingCompletedApproved =` | [222](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L222) |
+| `AccountEventDetail.quilttProvider` | let | `let quilttProvider =` | [198](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L198) |
+| `AccountEventDetail.quilttUserAborted` | let | `let quilttUserAborted =` | [200](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L200) |
+| `AccountEventDetail.quilttExitError` | let | `let quilttExitError =` | [202](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L202) |
+| `AccountEventDetail.billingAddressOnlyVerificationPath` | let | `let billingAddressOnlyVerificationPath =` | [204](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L204) |
+| `AccountEventDetail.payoutMethodSetAsPrimary` | let | `let payoutMethodSetAsPrimary =` | [206](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L206) |
+| `AccountEventDetail.payoutMethodManualACHPath` | let | `let payoutMethodManualACHPath =` | [208](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L208) |
+| `AccountEventDetail.payoutMethodAddStartedManualOrPlaid` | let | `let payoutMethodAddStartedManualOrPlaid =` | [210](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L210) |
+| `AccountEventDetail.onboardingBlockedNothingActionable` | let | `let onboardingBlockedNothingActionable =` | [212](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L212) |
+| `AccountEventDetail.stepUpAlreadyVerifiedShortCircuit` | let | `let stepUpAlreadyVerifiedShortCircuit =` | [214](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L214) |
+| `AccountEventDetail.stepUpCancelledByUser` | let | `let stepUpCancelledByUser =` | [216](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L216) |
+| `AccountEventDetail.stepUpCategoryTerminal` | let | `let stepUpCategoryTerminal =` | [218](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L218) |
+| `AccountEventDetail.stepUpCategoryReview` | let | `let stepUpCategoryReview =` | [220](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L220) |
+| `AccountEventDetail.stepUpCategoryRetriableWithNewData` | let | `let stepUpCategoryRetriableWithNewData =` | [222](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L222) |
+| `AccountEventDetail.stepUpCategoryStepUpEscalated` | let | `let stepUpCategoryStepUpEscalated =` | [224](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L224) |
+| `AccountEventDetail.stepUpCategoryTransientProviderError` | let | `let stepUpCategoryTransientProviderError =` | [226](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L226) |
+| `AccountEventDetail.onboardingCompletedApproved` | let | `let onboardingCompletedApproved =` | [228](../Sources/Frame/Networking/AccountEvents/AccountEventCatalog.swift#L228) |
 
 </details>
 
@@ -405,7 +408,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-#### Networking/Accounts (201)
+#### Networking/Accounts (208)
 
 <details><summary><code>AccountObjects.swift</code> — 60 symbols</summary>
 
@@ -563,7 +566,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-<details><summary><code>AccountResponses.swift</code> — 4 symbols</summary>
+<details><summary><code>AccountResponses.swift</code> — 9 symbols</summary>
 
 [`Sources/Frame/Networking/Accounts/AccountResponses.swift`](../Sources/Frame/Networking/Accounts/AccountResponses.swift)
 
@@ -573,38 +576,45 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `AccountResponses.ListAccountsResponse` | struct | `struct ListAccountsResponse: Codable` | [13](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L13) |
 | `AccountResponses.PlaidLinkTokenResponse` | struct | `struct PlaidLinkTokenResponse: Codable` | [21](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L21) |
 | `AccountResponses.PlaidLinkTokenResponse.linkToken` | let | `let linkToken: String` | [23](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L23) |
+| `AccountResponses.BankLinkSessionResponse` | struct | `struct BankLinkSessionResponse: Codable` | [31](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L31) |
+| `AccountResponses.BankLinkSessionResponse.sessionToken` | let | `let sessionToken: String` | [33](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L33) |
+| `AccountResponses.BankLinkSessionResponse.connectorId` | let | `let connectorId: String` | [35](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L35) |
+| `AccountResponses.BankLinkSessionResponse.expiresAt` | let | `let expiresAt: Int` | [37](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L37) |
+| `AccountResponses.BankLinkSessionResponse.connectionId` | let | `let connectionId: String?` | [39](../Sources/Frame/Networking/Accounts/AccountResponses.swift#L39) |
 
 </details>
 
-<details><summary><code>AccountsAPI.swift</code> — 23 symbols</summary>
+<details><summary><code>AccountsAPI.swift</code> — 25 symbols</summary>
 
 [`Sources/Frame/Networking/Accounts/AccountsAPI.swift`](../Sources/Frame/Networking/Accounts/AccountsAPI.swift)
 
 | Symbol | Kind | Declaration | Line |
 |--------|------|-------------|------|
-| `AccountsAPI` | class | `class AccountsAPI: AccountsProtocol, @unchecked Sendable` | [40](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L40) |
-| `AccountsAPI.createAccount` | func | `func createAccount(request: AccountRequest.CreateAccountRequest, forTesting: Bool = false) async throws -> (FrameObjects.Account?, NetworkingError?)` | [53](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L53) |
-| `AccountsAPI.updateAccountWith` | func | `func updateAccountWith(accountId: String, request: AccountRequest.UpdateAccountRequest) async throws -> (FrameObjects.Account?, NetworkingError?)` | [81](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L81) |
-| `AccountsAPI.getAccounts` | func | `func getAccounts(status: FrameObjects.AccountStatus?, type: FrameObjects.AccountType?, externalId: String?, includeDisabled: Bool = false) async throws -> (Acc…` | [102](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L102) |
-| `AccountsAPI.getAccountWith` | func | `func getAccountWith(accountId: String, forTesting: Bool = false) async throws -> (FrameObjects.Account?, NetworkingError?)` | [125](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L125) |
-| `AccountsAPI.deleteAccountWith` | func | `func deleteAccountWith(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [148](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L148) |
-| `AccountsAPI.searchAccounts` | func | `func searchAccounts(email: String) async throws -> (AccountResponses.ListAccountsResponse?, NetworkingError?)` | [164](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L164) |
-| `AccountsAPI.getPaymentMethodsForAccount` | func | `func getPaymentMethodsForAccount(accountId: String) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError?)` | [182](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L182) |
-| `AccountsAPI.restrictAccount` | func | `func restrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [198](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L198) |
-| `AccountsAPI.unrestrictAccount` | func | `func unrestrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [214](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L214) |
-| `AccountsAPI.electPayoutMethod` | func | `func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest) async throws -> (FrameObjects.Account?, NetworkingError?)` | [237](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L237) |
-| `AccountsAPI.getPlaidLinkToken` | func | `func getPlaidLinkToken(accountId: String) async throws -> (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?)` | [253](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L253) |
-| `AccountsAPI.createAccount` | func | `func createAccount(request: AccountRequest.CreateAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [271](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L271) |
-| `AccountsAPI.updateAccountWith` | func | `func updateAccountWith(accountId: String, request: AccountRequest.UpdateAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, Networki…` | [294](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L294) |
-| `AccountsAPI.getAccounts` | func | `func getAccounts(status: FrameObjects.AccountStatus?, type: FrameObjects.AccountType?, externalId: String?, includeDisabled: Bool = false, completionHandler: @…` | [315](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L315) |
-| `AccountsAPI.getAccountWith` | func | `func getAccountWith(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [334](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L334) |
-| `AccountsAPI.deleteAccountWith` | func | `func deleteAccountWith(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [356](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L356) |
-| `AccountsAPI.searchAccounts` | func | `func searchAccounts(email: String, completionHandler: @escaping @Sendable (AccountResponses.ListAccountsResponse?, NetworkingError?) -> Void)` | [373](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L373) |
-| `AccountsAPI.getPaymentMethodsForAccount` | func | `func getPaymentMethodsForAccount(accountId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError…` | [392](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L392) |
-| `AccountsAPI.restrictAccount` | func | `func restrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [410](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L410) |
-| `AccountsAPI.unrestrictAccount` | func | `func unrestrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [428](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L428) |
-| `AccountsAPI.getPlaidLinkToken` | func | `func getPlaidLinkToken(accountId: String, completionHandler: @escaping @Sendable (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?) -> Void)` | [445](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L445) |
-| `AccountsAPI.electPayoutMethod` | func | `func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, Netw…` | [463](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L463) |
+| `AccountsAPI` | class | `class AccountsAPI: AccountsProtocol, @unchecked Sendable` | [42](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L42) |
+| `AccountsAPI.createAccount` | func | `func createAccount(request: AccountRequest.CreateAccountRequest, forTesting: Bool = false) async throws -> (FrameObjects.Account?, NetworkingError?)` | [55](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L55) |
+| `AccountsAPI.updateAccountWith` | func | `func updateAccountWith(accountId: String, request: AccountRequest.UpdateAccountRequest) async throws -> (FrameObjects.Account?, NetworkingError?)` | [83](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L83) |
+| `AccountsAPI.getAccounts` | func | `func getAccounts(status: FrameObjects.AccountStatus?, type: FrameObjects.AccountType?, externalId: String?, includeDisabled: Bool = false) async throws -> (Acc…` | [104](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L104) |
+| `AccountsAPI.getAccountWith` | func | `func getAccountWith(accountId: String, forTesting: Bool = false) async throws -> (FrameObjects.Account?, NetworkingError?)` | [127](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L127) |
+| `AccountsAPI.deleteAccountWith` | func | `func deleteAccountWith(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [150](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L150) |
+| `AccountsAPI.searchAccounts` | func | `func searchAccounts(email: String) async throws -> (AccountResponses.ListAccountsResponse?, NetworkingError?)` | [166](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L166) |
+| `AccountsAPI.getPaymentMethodsForAccount` | func | `func getPaymentMethodsForAccount(accountId: String) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError?)` | [184](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L184) |
+| `AccountsAPI.restrictAccount` | func | `func restrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [200](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L200) |
+| `AccountsAPI.unrestrictAccount` | func | `func unrestrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)` | [216](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L216) |
+| `AccountsAPI.electPayoutMethod` | func | `func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest) async throws -> (FrameObjects.Account?, NetworkingError?)` | [239](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L239) |
+| `AccountsAPI.getPlaidLinkToken` | func | `func getPlaidLinkToken(accountId: String) async throws -> (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?)` | [256](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L256) |
+| `AccountsAPI.getBankLinkSession` | func | `func getBankLinkSession(accountId: String, paymentMethodId: String? = nil) async throws -> (AccountResponses.BankLinkSessionResponse?, NetworkingError?)` | [273](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L273) |
+| `AccountsAPI.createAccount` | func | `func createAccount(request: AccountRequest.CreateAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [291](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L291) |
+| `AccountsAPI.updateAccountWith` | func | `func updateAccountWith(accountId: String, request: AccountRequest.UpdateAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, Networki…` | [314](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L314) |
+| `AccountsAPI.getAccounts` | func | `func getAccounts(status: FrameObjects.AccountStatus?, type: FrameObjects.AccountType?, externalId: String?, includeDisabled: Bool = false, completionHandler: @…` | [335](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L335) |
+| `AccountsAPI.getAccountWith` | func | `func getAccountWith(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [354](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L354) |
+| `AccountsAPI.deleteAccountWith` | func | `func deleteAccountWith(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [376](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L376) |
+| `AccountsAPI.searchAccounts` | func | `func searchAccounts(email: String, completionHandler: @escaping @Sendable (AccountResponses.ListAccountsResponse?, NetworkingError?) -> Void)` | [393](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L393) |
+| `AccountsAPI.getPaymentMethodsForAccount` | func | `func getPaymentMethodsForAccount(accountId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError…` | [412](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L412) |
+| `AccountsAPI.restrictAccount` | func | `func restrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [430](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L430) |
+| `AccountsAPI.unrestrictAccount` | func | `func unrestrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)` | [448](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L448) |
+| `AccountsAPI.getPlaidLinkToken` | func | `func getPlaidLinkToken(accountId: String, completionHandler: @escaping @Sendable (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?) -> Void)` | [466](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L466) |
+| `AccountsAPI.getBankLinkSession` | func | `func getBankLinkSession(accountId: String, paymentMethodId: String? = nil, completionHandler: @escaping @Sendable (AccountResponses.BankLinkSessionResponse?, N…` | [484](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L484) |
+| `AccountsAPI.electPayoutMethod` | func | `func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, Netw…` | [502](../Sources/Frame/Networking/Accounts/AccountsAPI.swift#L502) |
 
 </details>
 
@@ -1395,7 +1405,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-#### Networking/PaymentMethods (109)
+#### Networking/PaymentMethods (121)
 
 <details><summary><code>ApplePayAPI.swift</code> — 3 symbols</summary>
 
@@ -1437,7 +1447,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-<details><summary><code>PaymentMethodObjects.swift</code> — 48 symbols</summary>
+<details><summary><code>PaymentMethodObjects.swift</code> — 56 symbols</summary>
 
 [`Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift`](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift)
 
@@ -1447,54 +1457,62 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `FrameObjects.PaymentMethodStatus` | enum | `enum PaymentMethodStatus: String, Codable, Sendable` | [14](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L14) |
 | `FrameObjects.PaymentMethodStatus.active` | case | `case active` | [16](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L16) |
 | `FrameObjects.PaymentMethodStatus.blocked` | case | `case blocked` | [18](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L18) |
-| `FrameObjects.PaymentRequestType` | enum | `enum PaymentRequestType: String, Codable, Sendable` | [22](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L22) |
-| `FrameObjects.PaymentRequestType.card` | case | `case card` | [24](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L24) |
-| `FrameObjects.PaymentRequestType.ach` | case | `case ach` | [26](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L26) |
-| `FrameObjects.PaymentAccountType` | enum | `enum PaymentAccountType: String, Codable, Sendable, CaseIterable` | [30](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L30) |
-| `FrameObjects.PaymentAccountType.checking` | case | `case checking` | [32](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L32) |
-| `FrameObjects.PaymentAccountType.savings` | case | `case savings` | [34](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L34) |
-| `FrameObjects.PaymentMethod` | struct | `struct PaymentMethod: Codable, Sendable, Identifiable, Equatable` | [38](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L38) |
-| `FrameObjects.PaymentMethod.id` | let | `let id: String` | [40](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L40) |
-| `FrameObjects.PaymentMethod.customerId` | var | `var customerId: String?` | [42](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L42) |
-| `FrameObjects.PaymentMethod.billing` | var | `var billing: BillingAddress?` | [44](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L44) |
-| `FrameObjects.PaymentMethod.type` | let | `let type: PaymentRequestType` | [46](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L46) |
-| `FrameObjects.PaymentMethod.object` | let | `let object: String` | [48](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L48) |
-| `FrameObjects.PaymentMethod.created` | let | `let created: Int` | [50](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L50) |
-| `FrameObjects.PaymentMethod.updated` | let | `let updated: Int` | [52](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L52) |
-| `FrameObjects.PaymentMethod.livemode` | let | `let livemode: Bool` | [54](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L54) |
-| `FrameObjects.PaymentMethod.card` | var | `var card: PaymentCard?` | [56](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L56) |
-| `FrameObjects.PaymentMethod.ach` | var | `var ach: BankAccount?` | [58](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L58) |
-| `FrameObjects.PaymentMethod.status` | let | `let status: PaymentMethodStatus` | [60](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L60) |
-| `FrameObjects.PaymentMethod.init` | init | `init (id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bo…` | [76](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L76) |
-| `FrameObjects.BillingAddress` | struct | `struct BillingAddress: Codable, Sendable, Equatable` | [97](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L97) |
-| `FrameObjects.BillingAddress.city` | var | `var city: String?` | [99](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L99) |
-| `FrameObjects.BillingAddress.country` | var | `var country: String?` | [101](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L101) |
-| `FrameObjects.BillingAddress.state` | var | `var state: String?` | [103](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L103) |
-| `FrameObjects.BillingAddress.postalCode` | var | `var postalCode: String` | [105](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L105) |
-| `FrameObjects.BillingAddress.addressLine1` | var | `var addressLine1: String?` | [107](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L107) |
-| `FrameObjects.BillingAddress.addressLine2` | var | `var addressLine2: String?` | [109](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L109) |
-| `FrameObjects.BillingAddress.init` | init | `init (city: String? = nil, country: String? = nil, state: String? = nil, postalCode: String, addressLine1: String? = nil, addressLine2: String? = nil)` | [120](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L120) |
-| `FrameObjects.PaymentCard` | struct | `struct PaymentCard: Codable, Sendable, Equatable` | [138](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L138) |
-| `FrameObjects.PaymentCard.brand` | let | `let brand: String` | [140](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L140) |
-| `FrameObjects.PaymentCard.lastFourDigits` | let | `let lastFourDigits: String` | [154](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L154) |
-| `FrameObjects.PaymentCard.init` | init | `init (brand: String, expirationMonth: String? = nil, expirationYear: String? = nil, issuer: String? = nil, currency: String?, segment: String? = nil, type: Str…` | [170](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L170) |
-| `FrameObjects.Wallet` | struct | `struct Wallet: Codable, Sendable, Equatable` | [192](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L192) |
-| `FrameObjects.Wallet.type` | let | `let type: WalletType` | [194](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L194) |
-| `FrameObjects.Wallet.init` | init | `init (type: WalletType, dynamicLast4: String? = nil)` | [203](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L203) |
-| `FrameObjects.WalletType` | enum | `enum WalletType: String, Codable, Sendable, Equatable` | [215](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L215) |
-| `FrameObjects.WalletType.applePay` | case | `case applePay =` | [217](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L217) |
-| `FrameObjects.WalletType.googlePay` | case | `case googlePay =` | [219](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L219) |
-| `FrameObjects.BankAccount` | struct | `struct BankAccount: Codable, Sendable, Equatable` | [223](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L223) |
-| `FrameObjects.BankAccount.accountType` | var | `var accountType: FrameObjects.PaymentAccountType?` | [225](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L225) |
-| `FrameObjects.BankAccount.accountNumber` | var | `var accountNumber: String?` | [227](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L227) |
-| `FrameObjects.BankAccount.routingNumber` | var | `var routingNumber: String?` | [229](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L229) |
-| `FrameObjects.BankAccount.bankName` | var | `var bankName: String?` | [231](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L231) |
-| `FrameObjects.BankAccount.lastFour` | var | `var lastFour: String?` | [233](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L233) |
-| `FrameObjects.BankAccount.init` | init | `init (accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: Strin…` | [243](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L243) |
+| `FrameObjects.PaymentMethodStatus.detached` | case | `case detached` | [20](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L20) |
+| `FrameObjects.PaymentRequestType` | enum | `enum PaymentRequestType: String, Codable, Sendable` | [24](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L24) |
+| `FrameObjects.PaymentRequestType.card` | case | `case card` | [26](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L26) |
+| `FrameObjects.PaymentRequestType.ach` | case | `case ach` | [28](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L28) |
+| `FrameObjects.PaymentAccountType` | enum | `enum PaymentAccountType: String, Codable, Sendable, CaseIterable` | [32](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L32) |
+| `FrameObjects.PaymentAccountType.checking` | case | `case checking` | [34](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L34) |
+| `FrameObjects.PaymentAccountType.savings` | case | `case savings` | [36](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L36) |
+| `FrameObjects.BankVerificationStatus` | enum | `enum BankVerificationStatus: String, Codable, Sendable, Equatable` | [40](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L40) |
+| `FrameObjects.BankVerificationStatus.pending` | case | `case pending` | [42](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L42) |
+| `FrameObjects.BankVerificationStatus.notVerified` | case | `case notVerified =` | [44](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L44) |
+| `FrameObjects.BankVerificationStatus.verified` | case | `case verified` | [46](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L46) |
+| `FrameObjects.BankVerificationStatus.unverifiable` | case | `case unverifiable` | [48](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L48) |
+| `FrameObjects.PaymentMethod` | struct | `struct PaymentMethod: Codable, Sendable, Identifiable, Equatable` | [52](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L52) |
+| `FrameObjects.PaymentMethod.id` | let | `let id: String` | [54](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L54) |
+| `FrameObjects.PaymentMethod.customerId` | var | `var customerId: String?` | [56](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L56) |
+| `FrameObjects.PaymentMethod.billing` | var | `var billing: BillingAddress?` | [58](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L58) |
+| `FrameObjects.PaymentMethod.type` | let | `let type: PaymentRequestType` | [60](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L60) |
+| `FrameObjects.PaymentMethod.object` | let | `let object: String` | [62](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L62) |
+| `FrameObjects.PaymentMethod.created` | let | `let created: Int` | [64](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L64) |
+| `FrameObjects.PaymentMethod.updated` | let | `let updated: Int` | [66](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L66) |
+| `FrameObjects.PaymentMethod.livemode` | let | `let livemode: Bool` | [68](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L68) |
+| `FrameObjects.PaymentMethod.card` | var | `var card: PaymentCard?` | [70](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L70) |
+| `FrameObjects.PaymentMethod.ach` | var | `var ach: BankAccount?` | [72](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L72) |
+| `FrameObjects.PaymentMethod.status` | let | `let status: PaymentMethodStatus` | [74](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L74) |
+| `FrameObjects.PaymentMethod.payoutEligible` | var | `var payoutEligible: Bool?` | [76](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L76) |
+| `FrameObjects.PaymentMethod.init` | init | `init (id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bo…` | [93](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L93) |
+| `FrameObjects.BillingAddress` | struct | `struct BillingAddress: Codable, Sendable, Equatable` | [116](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L116) |
+| `FrameObjects.BillingAddress.city` | var | `var city: String?` | [118](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L118) |
+| `FrameObjects.BillingAddress.country` | var | `var country: String?` | [120](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L120) |
+| `FrameObjects.BillingAddress.state` | var | `var state: String?` | [122](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L122) |
+| `FrameObjects.BillingAddress.postalCode` | var | `var postalCode: String` | [124](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L124) |
+| `FrameObjects.BillingAddress.addressLine1` | var | `var addressLine1: String?` | [126](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L126) |
+| `FrameObjects.BillingAddress.addressLine2` | var | `var addressLine2: String?` | [128](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L128) |
+| `FrameObjects.BillingAddress.init` | init | `init (city: String? = nil, country: String? = nil, state: String? = nil, postalCode: String, addressLine1: String? = nil, addressLine2: String? = nil)` | [139](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L139) |
+| `FrameObjects.PaymentCard` | struct | `struct PaymentCard: Codable, Sendable, Equatable` | [157](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L157) |
+| `FrameObjects.PaymentCard.brand` | let | `let brand: String` | [159](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L159) |
+| `FrameObjects.PaymentCard.lastFourDigits` | let | `let lastFourDigits: String` | [173](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L173) |
+| `FrameObjects.PaymentCard.init` | init | `init (brand: String, expirationMonth: String? = nil, expirationYear: String? = nil, issuer: String? = nil, currency: String?, segment: String? = nil, type: Str…` | [189](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L189) |
+| `FrameObjects.Wallet` | struct | `struct Wallet: Codable, Sendable, Equatable` | [211](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L211) |
+| `FrameObjects.Wallet.type` | let | `let type: WalletType` | [213](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L213) |
+| `FrameObjects.Wallet.init` | init | `init (type: WalletType, dynamicLast4: String? = nil)` | [222](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L222) |
+| `FrameObjects.WalletType` | enum | `enum WalletType: String, Codable, Sendable, Equatable` | [234](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L234) |
+| `FrameObjects.WalletType.applePay` | case | `case applePay =` | [236](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L236) |
+| `FrameObjects.WalletType.googlePay` | case | `case googlePay =` | [238](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L238) |
+| `FrameObjects.BankAccount` | struct | `struct BankAccount: Codable, Sendable, Equatable` | [242](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L242) |
+| `FrameObjects.BankAccount.accountType` | var | `var accountType: FrameObjects.PaymentAccountType?` | [244](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L244) |
+| `FrameObjects.BankAccount.accountNumber` | var | `var accountNumber: String?` | [246](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L246) |
+| `FrameObjects.BankAccount.routingNumber` | var | `var routingNumber: String?` | [248](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L248) |
+| `FrameObjects.BankAccount.bankName` | var | `var bankName: String?` | [250](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L250) |
+| `FrameObjects.BankAccount.lastFour` | var | `var lastFour: String?` | [252](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L252) |
+| `FrameObjects.BankAccount.bankVerificationStatus` | var | `var bankVerificationStatus: BankVerificationStatus?` | [254](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L254) |
+| `FrameObjects.BankAccount.init` | init | `init (accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: Strin…` | [265](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L265) |
 
 </details>
 
-<details><summary><code>PaymentMethodRequests.swift</code> — 11 symbols</summary>
+<details><summary><code>PaymentMethodRequests.swift</code> — 13 symbols</summary>
 
 [`Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift`](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift)
 
@@ -1511,6 +1529,8 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `PaymentMethodRequest.AttachPaymentMethodRequest.init` | init | `init (customer: String)` | [144](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift#L144) |
 | `PaymentMethodRequest.ConnectPlaidBankAccountRequest` | struct | `struct ConnectPlaidBankAccountRequest: Encodable, Sendable` | [150](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift#L150) |
 | `PaymentMethodRequest.ConnectPlaidBankAccountRequest.init` | init | `init (account: String, publicToken: String, accountId: String, institutionName: String? = nil, subtype: String? = nil)` | [170](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift#L170) |
+| `PaymentMethodRequest.ConnectBankPaymentMethodRequest` | struct | `struct ConnectBankPaymentMethodRequest: Encodable, Sendable` | [189](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift#L189) |
+| `PaymentMethodRequest.ConnectBankPaymentMethodRequest.init` | init | `init (account: String, connectionId: String)` | [200](../Sources/Frame/Networking/PaymentMethods/PaymentMethodRequests.swift#L200) |
 
 </details>
 
@@ -1525,38 +1545,40 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-<details><summary><code>PaymentMethodsAPI.swift</code> — 26 symbols</summary>
+<details><summary><code>PaymentMethodsAPI.swift</code> — 28 symbols</summary>
 
 [`Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift`](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift)
 
 | Symbol | Kind | Declaration | Line |
 |--------|------|-------------|------|
-| `PaymentMethodsAPI` | class | `class PaymentMethodsAPI: PaymentMethodProtocol, @unchecked Sendable` | [50](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L50) |
-| `PaymentMethodsAPI.getPaymentMethods` | func | `func getPaymentMethods(page: Int? = nil, perPage: Int? = nil) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError?)` | [60](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L60) |
-| `PaymentMethodsAPI.getPaymentMethodWith` | func | `func getPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [76](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L76) |
-| `PaymentMethodsAPI.getPaymentMethodsWithCustomer` | func | `func getPaymentMethodsWithCustomer(customerId: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, Networkin…` | [95](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L95) |
-| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingE…` | [117](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L117) |
-| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, clientSecret: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethods…` | [132](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L132) |
-| `PaymentMethodsAPI.createCardPaymentMethod` | func | `func createCardPaymentMethod(request: PaymentMethodRequest.CreateCardPaymentMethodRequest, encryptData: Bool = true) async throws -> (FrameObjects.PaymentMetho…` | [161](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L161) |
-| `PaymentMethodsAPI.createACHPaymentMethod` | func | `func createACHPaymentMethod(request: PaymentMethodRequest.CreateACHPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [193](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L193) |
-| `PaymentMethodsAPI.updatePaymentMethodWith` | func | `func updatePaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.UpdatePaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, N…` | [211](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L211) |
-| `PaymentMethodsAPI.attachPaymentMethodWith` | func | `func attachPaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.AttachPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, N…` | [231](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L231) |
-| `PaymentMethodsAPI.detachPaymentMethodWith` | func | `func detachPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [249](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L249) |
-| `PaymentMethodsAPI.blockPaymentMethodWith` | func | `func blockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [266](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L266) |
-| `PaymentMethodsAPI.unblockPaymentMethodWith` | func | `func unblockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [283](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L283) |
-| `PaymentMethodsAPI.connectPlaidBankAccount` | func | `func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [299](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L299) |
-| `PaymentMethodsAPI.getPaymentMethods` | func | `func getPaymentMethods(page: Int? = nil, perPage: Int? = nil, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, Netwo…` | [320](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L320) |
-| `PaymentMethodsAPI.getPaymentMethodWith` | func | `func getPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [338](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L338) |
-| `PaymentMethodsAPI.getPaymentMethodsWithCustomer` | func | `func getPaymentMethodsWithCustomer(customerId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingEr…` | [356](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L356) |
-| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingErro…` | [374](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L374) |
-| `PaymentMethodsAPI.createCardPaymentMethod` | func | `func createCardPaymentMethod(request: PaymentMethodRequest.CreateCardPaymentMethodRequest, encryptData: Bool = true, completionHandler: @escaping @Sendable (Fr…` | [395](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L395) |
-| `PaymentMethodsAPI.createACHPaymentMethod` | func | `func createACHPaymentMethod(request: PaymentMethodRequest.CreateACHPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, N…` | [437](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L437) |
-| `PaymentMethodsAPI.updatePaymentMethodWith` | func | `func updatePaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.UpdatePaymentMethodRequest, completionHandler: @escaping @Sendable (FrameOb…` | [456](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L456) |
-| `PaymentMethodsAPI.attachPaymentMethodWith` | func | `func attachPaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.AttachPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameOb…` | [476](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L476) |
-| `PaymentMethodsAPI.detachPaymentMethodWith` | func | `func detachPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [495](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L495) |
-| `PaymentMethodsAPI.blockPaymentMethodWith` | func | `func blockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [513](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L513) |
-| `PaymentMethodsAPI.unblockPaymentMethodWith` | func | `func unblockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [531](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L531) |
-| `PaymentMethodsAPI.connectPlaidBankAccount` | func | `func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?,…` | [548](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L548) |
+| `PaymentMethodsAPI` | class | `class PaymentMethodsAPI: PaymentMethodProtocol, @unchecked Sendable` | [52](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L52) |
+| `PaymentMethodsAPI.getPaymentMethods` | func | `func getPaymentMethods(page: Int? = nil, perPage: Int? = nil) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingError?)` | [62](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L62) |
+| `PaymentMethodsAPI.getPaymentMethodWith` | func | `func getPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [78](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L78) |
+| `PaymentMethodsAPI.getPaymentMethodsWithCustomer` | func | `func getPaymentMethodsWithCustomer(customerId: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, Networkin…` | [97](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L97) |
+| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingE…` | [119](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L119) |
+| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, clientSecret: String, forTesting: Bool = false) async throws -> (PaymentMethodResponses.ListPaymentMethods…` | [134](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L134) |
+| `PaymentMethodsAPI.createCardPaymentMethod` | func | `func createCardPaymentMethod(request: PaymentMethodRequest.CreateCardPaymentMethodRequest, encryptData: Bool = true) async throws -> (FrameObjects.PaymentMetho…` | [163](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L163) |
+| `PaymentMethodsAPI.createACHPaymentMethod` | func | `func createACHPaymentMethod(request: PaymentMethodRequest.CreateACHPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [195](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L195) |
+| `PaymentMethodsAPI.updatePaymentMethodWith` | func | `func updatePaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.UpdatePaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, N…` | [213](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L213) |
+| `PaymentMethodsAPI.attachPaymentMethodWith` | func | `func attachPaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.AttachPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, N…` | [233](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L233) |
+| `PaymentMethodsAPI.detachPaymentMethodWith` | func | `func detachPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [251](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L251) |
+| `PaymentMethodsAPI.blockPaymentMethodWith` | func | `func blockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [268](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L268) |
+| `PaymentMethodsAPI.unblockPaymentMethodWith` | func | `func unblockPaymentMethodWith(paymentMethodId: String) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [285](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L285) |
+| `PaymentMethodsAPI.connectPlaidBankAccount` | func | `func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [302](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L302) |
+| `PaymentMethodsAPI.connectBankPaymentMethod` | func | `func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest) async throws -> (FrameObjects.PaymentMethod?, NetworkingError?)` | [320](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L320) |
+| `PaymentMethodsAPI.getPaymentMethods` | func | `func getPaymentMethods(page: Int? = nil, perPage: Int? = nil, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, Netwo…` | [341](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L341) |
+| `PaymentMethodsAPI.getPaymentMethodWith` | func | `func getPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [359](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L359) |
+| `PaymentMethodsAPI.getPaymentMethodsWithCustomer` | func | `func getPaymentMethodsWithCustomer(customerId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingEr…` | [377](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L377) |
+| `PaymentMethodsAPI.getPaymentMethodsWithAccount` | func | `func getPaymentMethodsWithAccount(accountId: String, completionHandler: @escaping @Sendable (PaymentMethodResponses.ListPaymentMethodsResponse?, NetworkingErro…` | [395](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L395) |
+| `PaymentMethodsAPI.createCardPaymentMethod` | func | `func createCardPaymentMethod(request: PaymentMethodRequest.CreateCardPaymentMethodRequest, encryptData: Bool = true, completionHandler: @escaping @Sendable (Fr…` | [416](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L416) |
+| `PaymentMethodsAPI.createACHPaymentMethod` | func | `func createACHPaymentMethod(request: PaymentMethodRequest.CreateACHPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, N…` | [458](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L458) |
+| `PaymentMethodsAPI.updatePaymentMethodWith` | func | `func updatePaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.UpdatePaymentMethodRequest, completionHandler: @escaping @Sendable (FrameOb…` | [477](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L477) |
+| `PaymentMethodsAPI.attachPaymentMethodWith` | func | `func attachPaymentMethodWith(paymentMethodId: String, request: PaymentMethodRequest.AttachPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameOb…` | [497](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L497) |
+| `PaymentMethodsAPI.detachPaymentMethodWith` | func | `func detachPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [516](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L516) |
+| `PaymentMethodsAPI.blockPaymentMethodWith` | func | `func blockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [534](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L534) |
+| `PaymentMethodsAPI.unblockPaymentMethodWith` | func | `func unblockPaymentMethodWith(paymentMethodId: String, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?, NetworkingError?) -> Void)` | [552](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L552) |
+| `PaymentMethodsAPI.connectPlaidBankAccount` | func | `func connectPlaidBankAccount(request: PaymentMethodRequest.ConnectPlaidBankAccountRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod?,…` | [570](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L570) |
+| `PaymentMethodsAPI.connectBankPaymentMethod` | func | `func connectBankPaymentMethod(request: PaymentMethodRequest.ConnectBankPaymentMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.PaymentMethod…` | [588](../Sources/Frame/Networking/PaymentMethods/PaymentMethodsAPI.swift#L588) |
 
 </details>
 
@@ -2757,7 +2779,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-### `FrameOnboarding` — 178 public symbols
+### `FrameOnboarding` — 214 public symbols
 
 Onboarding product: the capability-driven identity/payment verification flow, its screens, and the onboarding-only APIs (3DS, IDV, phone OTP, geocompliance).
 
@@ -2894,6 +2916,80 @@ Onboarding product: the capability-driven identity/payment verification flow, it
 | `PhoneOTPVerificationConfirmResponse.id` | let | `let id: String` | [37](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L37) |
 | `PhoneOTPVerificationConfirmResponse.status` | let | `let status: String` | [39](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L39) |
 | `PhoneOTPVerificationConfirmResponse.init` | init | `init (id: String, status: String, prefillStatus: String? = nil, profile: FrameObjects.AccountProfile? = nil)` | [51](../Sources/FrameOnboarding/Networking/PhoneOTPVerification/PhoneOTPVerificationResponses.swift#L51) |
+
+</details>
+
+#### Quiltt (36)
+
+<details><summary><code>QuilttConnector.swift</code> — 5 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnector.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `QuilttConnector` | class | `class QuilttConnector` | [7](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L7) |
+| `QuilttConnector.init` | init | `init ()` | [13](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L13) |
+| `QuilttConnector.authenticate` | func | `func authenticate(token: String)` | [17](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L17) |
+| `QuilttConnector.connect` | func | `func connect( config: QuilttConnectorConnectConfiguration, onEvent: ConnectorSDKOnEventCallback? = nil, onExit: ConnectorSDKOnEventExitCallback? = nil, onExitS…` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L21) |
+| `QuilttConnector.reconnect` | func | `func reconnect( config: QuilttConnectorReconnectConfiguration, onEvent: ConnectorSDKOnEventCallback? = nil, onExit: ConnectorSDKOnEventExitCallback? = nil, onE…` | [40](../Sources/FrameOnboarding/Quiltt/QuilttConnector.swift#L40) |
+
+</details>
+
+<details><summary><code>QuilttConnectorConfiguration.swift</code> — 16 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `QuilttConnectorConfiguration` | protocol | `protocol QuilttConnectorConfiguration` | [6](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L6) |
+| `QuilttConnectorConfiguration.themeMode` | var | `var themeMode: String?` | [15](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L15) |
+| `QuilttConnectorConnectConfiguration` | struct | `struct QuilttConnectorConnectConfiguration: QuilttConnectorConfiguration` | [18](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L18) |
+| `QuilttConnectorConnectConfiguration.connectorId` | var | `var connectorId: String` | [19](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L19) |
+| `QuilttConnectorConnectConfiguration.appLauncherUrl` | var | `var appLauncherUrl: String` | [20](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L20) |
+| `QuilttConnectorConnectConfiguration.connectionId` | var | `var connectionId: String?` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L21) |
+| `QuilttConnectorConnectConfiguration.institution` | var | `var institution: String?` | [22](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L22) |
+| `QuilttConnectorConnectConfiguration.themeMode` | var | `var themeMode: String?` | [23](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L23) |
+| `QuilttConnectorConnectConfiguration.init` | init | `init ( connectorId: String, appLauncherUrl: String, institution: String? = nil, themeMode: String? = nil )` | [24](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L24) |
+| `QuilttConnectorReconnectConfiguration` | struct | `struct QuilttConnectorReconnectConfiguration: QuilttConnectorConfiguration` | [37](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L37) |
+| `QuilttConnectorReconnectConfiguration.connectorId` | var | `var connectorId: String` | [38](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L38) |
+| `QuilttConnectorReconnectConfiguration.appLauncherUrl` | var | `var appLauncherUrl: String` | [39](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L39) |
+| `QuilttConnectorReconnectConfiguration.connectionId` | var | `var connectionId: String?` | [40](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L40) |
+| `QuilttConnectorReconnectConfiguration.institution` | var | `var institution: String?` | [41](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L41) |
+| `QuilttConnectorReconnectConfiguration.themeMode` | var | `var themeMode: String?` | [42](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L42) |
+| `QuilttConnectorReconnectConfiguration.init` | init | `init ( connectorId: String, appLauncherUrl: String, connectionId: String, themeMode: String? = nil )` | [44](../Sources/FrameOnboarding/Quiltt/QuilttConnectorConfiguration.swift#L44) |
+
+</details>
+
+<details><summary><code>QuilttConnectorEvent.swift</code> — 14 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift`](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `ConnectorSDKCallbackMetadata` | struct | `struct ConnectorSDKCallbackMetadata` | [3](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L3) |
+| `ConnectorSDKCallbackMetadata.connectorId` | let | `let connectorId: String` | [4](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L4) |
+| `ConnectorSDKCallbackMetadata.profileId` | let | `let profileId: String?` | [5](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L5) |
+| `ConnectorSDKCallbackMetadata.connectionId` | let | `let connectionId: String?` | [6](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L6) |
+| `ConnectorSDKOnEventCallback` | typealias | `typealias ConnectorSDKOnEventCallback = (ConnectorSDKEventType, ConnectorSDKCallbackMetadata)` | [9](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L9) |
+| `ConnectorSDKOnEventExitCallback` | typealias | `typealias ConnectorSDKOnEventExitCallback = (` | [11](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L11) |
+| `ConnectorSDKOnExitSuccessCallback` | typealias | `typealias ConnectorSDKOnExitSuccessCallback = (ConnectorSDKCallbackMetadata) -> Void` | [15](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L15) |
+| `ConnectorSDKOnExitAbortCallback` | typealias | `typealias ConnectorSDKOnExitAbortCallback = (ConnectorSDKCallbackMetadata) -> Void` | [16](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L16) |
+| `ConnectorSDKOnExitErrorCallback` | typealias | `typealias ConnectorSDKOnExitErrorCallback = (ConnectorSDKCallbackMetadata) -> Void` | [17](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L17) |
+| `ConnectorSDKEventType` | enum | `enum ConnectorSDKEventType: String` | [19](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L19) |
+| `ConnectorSDKEventType.Load` | case | `case Load =` | [20](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L20) |
+| `ConnectorSDKEventType.ExitSuccess` | case | `case ExitSuccess =` | [21](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L21) |
+| `ConnectorSDKEventType.ExitAbort` | case | `case ExitAbort =` | [22](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L22) |
+| `ConnectorSDKEventType.ExitError` | case | `case ExitError =` | [23](../Sources/FrameOnboarding/Quiltt/QuilttConnectorEvent.swift#L23) |
+
+</details>
+
+<details><summary><code>QuilttSdkVersion.swift</code> — 1 symbols</summary>
+
+[`Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift`](../Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift)
+
+| Symbol | Kind | Declaration | Line |
+|--------|------|-------------|------|
+| `quilttSdkVersion` | let | `let quilttSdkVersion =` | [3](../Sources/FrameOnboarding/Quiltt/QuilttSdkVersion.swift#L3) |
 
 </details>
 

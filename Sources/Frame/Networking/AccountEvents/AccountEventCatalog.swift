@@ -194,6 +194,12 @@ public enum AccountEventDetail {
     public static let plaidProvider = "provider: plaid"
     /// For ``AccountEventName/bankLinkCancelled``.
     public static let plaidUserDismissed = "user dismissed Plaid"
+    /// For ``AccountEventName/bankLinkStarted`` and ``AccountEventName/bankLinkCompleted`` with Quiltt.
+    public static let quilttProvider = "provider: quiltt"
+    /// For ``AccountEventName/bankLinkCancelled`` with Quiltt.
+    public static let quilttUserAborted = "user aborted Quiltt"
+    /// For ``AccountEventName/bankLinkFailed`` with Quiltt.
+    public static let quilttExitError = "quiltt exited with error"
     /// For ``AccountEventName/billingAddressUpdated``.
     public static let billingAddressOnlyVerificationPath = "address-only verification path"
     /// For ``AccountEventName/payoutMethodElected``.

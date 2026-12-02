@@ -124,6 +124,11 @@ struct SelectPayoutMethodView: View {
                 HStack(spacing: 6.0) {
                     Text((payoutMethod.ach?.accountType?.rawValue.capitalized ?? "") + " Account")
                         .font(theme.fonts.caption)
+                    if payoutMethod.payoutEligible == false {
+                        Text("Not available for payouts yet")
+                            .font(theme.fonts.caption)
+                            .foregroundStyle(theme.colors.textSecondary)
+                    }
                     if onboardingContainerViewModel.primaryPayoutMethodId == payoutMethod.id {
                         Text("Primary")
                             .font(theme.fonts.caption)
@@ -144,6 +149,7 @@ struct SelectPayoutMethodView: View {
         )
         .padding(.horizontal)
         .onTapGesture {
+            guard payoutMethod.payoutEligible != false else { return }
             onboardingContainerViewModel.selectedPayoutMethod = payoutMethod
             AccountEventEmitter.emit(name: .savedPayoutMethodSelected, screen: .payoutMethod)
         }

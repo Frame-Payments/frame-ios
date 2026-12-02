@@ -184,4 +184,28 @@ public class PaymentMethodRequest {
             case subtype
         }
     }
+
+    /// Request body for connecting a Quiltt-linked bank account as a payment method.
+    public struct ConnectBankPaymentMethodRequest: Encodable, Sendable {
+        /// The Frame account identifier to associate with the bank account.
+        let account: String
+        /// The connection identifier from the Quiltt Connector exit metadata.
+        let connectionId: String
+
+        /// Creates a new Quiltt bank connection request.
+        ///
+        /// - Parameters:
+        ///   - account: The Frame account identifier.
+        ///   - connectionId: The connection identifier from the Quiltt Connector exit metadata.
+        public init(account: String, connectionId: String) {
+            self.account = account
+            self.connectionId = connectionId
+        }
+
+        /// Coding keys mapping Swift property names to their JSON API equivalents.
+        public enum CodingKeys: String, CodingKey {
+            case account
+            case connectionId = "connection_id"
+        }
+    }
 }

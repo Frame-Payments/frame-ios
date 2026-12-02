@@ -20,6 +20,7 @@ enum PaymentMethodEndpoints: FrameNetworkingEndpoints {
     case blockPaymentMethodWith(paymentMethodId: String)
     case unblockPaymentMethodWith(paymentMethodId: String)
     case connectPlaidBankAccount
+    case connectBankPaymentMethod
     
     var endpointURL: String {
         switch self {
@@ -27,6 +28,8 @@ enum PaymentMethodEndpoints: FrameNetworkingEndpoints {
             return "/v1/payment_methods"
         case .connectPlaidBankAccount:
             return "/v1/payment_methods/connect_plaid"
+        case .connectBankPaymentMethod:
+            return "/v1/payment_methods/connect_bank"
         case .getPaymentMethodWith(let paymentMethodId), .updatePaymentMethodWith(let paymentMethodId):
             return "/v1/payment_methods/\(paymentMethodId)"
         case .getPaymentMethodsWithCustomer(let customerId):
@@ -46,7 +49,7 @@ enum PaymentMethodEndpoints: FrameNetworkingEndpoints {
     
     var httpMethod: HTTPMethod {
         switch self {
-        case .createPaymentMethod, .attachPaymentMethodWith, .detachPaymentMethodWith, .blockPaymentMethodWith, .unblockPaymentMethodWith, .connectPlaidBankAccount:
+        case .createPaymentMethod, .attachPaymentMethodWith, .detachPaymentMethodWith, .blockPaymentMethodWith, .unblockPaymentMethodWith, .connectPlaidBankAccount, .connectBankPaymentMethod:
             return .POST
         case .updatePaymentMethodWith:
             return .PATCH
