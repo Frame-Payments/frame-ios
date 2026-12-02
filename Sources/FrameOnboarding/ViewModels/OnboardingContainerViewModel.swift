@@ -955,7 +955,7 @@ class OnboardingContainerViewModel: ObservableObject {
     // TODO(FRA-8535): Replace with the Universal Link domain once the backend confirms it.
     private static let quilttAppLauncherUrl = "https://REPLACE-WITH-UNIVERSAL-LINK-DOMAIN"
 
-    // Attach the Connector's connection to the account and elect it as the payout method
+    // Attach the Connector's connection to the account. It stays unelected until payout_eligible is true
     func handleQuilttSuccess(connectionId: String) async {
         guard let accountId else { return }
         guard beginAction() else { return }
@@ -972,9 +972,7 @@ class OnboardingContainerViewModel: ObservableObject {
             reportError(error)
             if let payoutMethod {
                 AccountEventEmitter.emit(name: .bankLinkCompleted, screen: .payoutMethod, detail: AccountEventDetail.quilttProvider)
-                self.selectedPayoutMethod = payoutMethod
                 self.payoutMethods.append(payoutMethod)
-                await self.electPayoutMethod(payoutMethod)
                 self.clearAccountDetails()
             }
         } catch let error {
