@@ -47,6 +47,15 @@
       }
     },
     {
+      "identity" : "quiltt-sdks",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/quiltt/quiltt-sdks",
+      "state" : {
+        "revision" : "5ed9fa8e8ed9aa35c0015915a74df31e844ba5b7",
+        "version" : "6.3.0"
+      }
+    },
+    {
       "identity" : "sift-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/SiftScience/sift-ios.git",

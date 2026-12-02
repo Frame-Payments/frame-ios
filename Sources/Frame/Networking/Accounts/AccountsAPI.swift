@@ -20,6 +20,7 @@ protocol AccountsProtocol {
     static func restrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)
     static func unrestrictAccount(accountId: String) async throws -> (FrameObjects.Account?, NetworkingError?)
     static func getPlaidLinkToken(accountId: String) async throws -> (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?)
+    static func getBankLinkSession(accountId: String, paymentMethodId: String?) async throws -> (AccountResponses.BankLinkSessionResponse?, NetworkingError?)
     static func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest) async throws -> (FrameObjects.Account?, NetworkingError?)
 
     // completionHandlers
@@ -33,6 +34,7 @@ protocol AccountsProtocol {
     static func restrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)
     static func unrestrictAccount(accountId: String, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)
     static func getPlaidLinkToken(accountId: String, completionHandler: @escaping @Sendable (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?) -> Void)
+    static func getBankLinkSession(accountId: String, paymentMethodId: String?, completionHandler: @escaping @Sendable (AccountResponses.BankLinkSessionResponse?, NetworkingError?) -> Void)
     static func electPayoutMethod(accountId: String, request: AccountRequest.ElectPayoutMethodRequest, completionHandler: @escaping @Sendable (FrameObjects.Account?, NetworkingError?) -> Void)
 }
 
@@ -250,12 +252,30 @@ public class AccountsAPI: AccountsProtocol, @unchecked Sendable {
     /// Retrieves a Plaid Link token for the specified account, used to initiate bank-account linking.
     /// - Parameter accountId: The unique identifier of the account for which to obtain a Plaid Link token.
     /// - Returns: A tuple containing an ``AccountResponses/PlaidLinkTokenResponse`` and any ``NetworkingError``.
+    @available(*, deprecated, message: "Use getBankLinkSession(accountId:paymentMethodId:) with the Quiltt Connector instead.")
     public static func getPlaidLinkToken(accountId: String) async throws -> (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?) {
         guard !accountId.isEmpty else { return (nil, nil) }
         let endpoint = AccountEndpoints.getPlaidLinkToken(accountId: accountId)
 
         let (data, error) = try await FrameNetworking.shared.performDataTask(endpoint: endpoint)
         if let data, let decodedResponse = try? FrameNetworking.shared.jsonDecoder.decode(AccountResponses.PlaidLinkTokenResponse.self, from: data) {
+            return (decodedResponse, error)
+        } else {
+            return (nil, error)
+        }
+    }
+
+    /// Creates a Quiltt bank-link session for the account, used to open the Quiltt Connector.
+    /// - Parameters:
+    ///   - accountId: The account that links the bank.
+    ///   - paymentMethodId: The bank payment method to reconnect. Pass `nil` to link a new bank.
+    /// - Returns: A tuple containing an ``AccountResponses/BankLinkSessionResponse`` and any ``NetworkingError``.
+    public static func getBankLinkSession(accountId: String, paymentMethodId: String? = nil) async throws -> (AccountResponses.BankLinkSessionResponse?, NetworkingError?) {
+        guard !accountId.isEmpty else { return (nil, nil) }
+        let endpoint = AccountEndpoints.getBankLinkSession(accountId: accountId, paymentMethodId: paymentMethodId)
+
+        let (data, error) = try await FrameNetworking.shared.performDataTask(endpoint: endpoint)
+        if let data, let decodedResponse = try? FrameNetworking.shared.jsonDecoder.decode(AccountResponses.BankLinkSessionResponse.self, from: data) {
             return (decodedResponse, error)
         } else {
             return (nil, error)
@@ -442,12 +462,31 @@ public class AccountsAPI: AccountsProtocol, @unchecked Sendable {
     /// - Parameters:
     ///   - accountId: The unique identifier of the account for which to obtain a Plaid Link token.
     ///   - completionHandler: Called with an ``AccountResponses/PlaidLinkTokenResponse`` and any ``NetworkingError``.
+    @available(*, deprecated, message: "Use getBankLinkSession(accountId:paymentMethodId:completionHandler:) with the Quiltt Connector instead.")
     public static func getPlaidLinkToken(accountId: String, completionHandler: @escaping @Sendable (AccountResponses.PlaidLinkTokenResponse?, NetworkingError?) -> Void) {
         guard !accountId.isEmpty else { return completionHandler(nil, nil) }
         let endpoint = AccountEndpoints.getPlaidLinkToken(accountId: accountId)
 
         FrameNetworking.shared.performDataTask(endpoint: endpoint) { data, response, error in
             if let data, let decodedResponse = try? FrameNetworking.shared.jsonDecoder.decode(AccountResponses.PlaidLinkTokenResponse.self, from: data) {
+                completionHandler(decodedResponse, error)
+            } else {
+                completionHandler(nil, error)
+            }
+        }
+    }
+
+    /// Completion-handler variant of `getBankLinkSession(accountId:paymentMethodId:)`.
+    /// - Parameters:
+    ///   - accountId: The account that links the bank.
+    ///   - paymentMethodId: The bank payment method to reconnect. Pass `nil` to link a new bank.
+    ///   - completionHandler: Called with an ``AccountResponses/BankLinkSessionResponse`` and any ``NetworkingError``.
+    public static func getBankLinkSession(accountId: String, paymentMethodId: String? = nil, completionHandler: @escaping @Sendable (AccountResponses.BankLinkSessionResponse?, NetworkingError?) -> Void) {
+        guard !accountId.isEmpty else { return completionHandler(nil, nil) }
+        let endpoint = AccountEndpoints.getBankLinkSession(accountId: accountId, paymentMethodId: paymentMethodId)
+
+        FrameNetworking.shared.performDataTask(endpoint: endpoint) { data, response, error in
+            if let data, let decodedResponse = try? FrameNetworking.shared.jsonDecoder.decode(AccountResponses.BankLinkSessionResponse.self, from: data) {
                 completionHandler(decodedResponse, error)
             } else {
                 completionHandler(nil, error)

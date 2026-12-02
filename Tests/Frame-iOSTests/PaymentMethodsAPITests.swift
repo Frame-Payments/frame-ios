@@ -300,4 +300,50 @@ final class PaymentMethodsAPITests: XCTestCase {
         let (result, _) = (try? await PaymentMethodsAPI.connectPlaidBankAccount(request: request)) ?? (nil, nil)
         XCTAssertNil(result)
     }
+
+    func testConnectBankPaymentMethod() async {
+        FrameNetworking.shared.asyncURLSession = session
+
+        let request = PaymentMethodRequest.ConnectBankPaymentMethodRequest(account: "acc_123", connectionId: "conn_456")
+        let paymentMethod = FrameObjects.PaymentMethod(
+            id: "pm_123", type: .ach, object: "payment_method", created: 0, updated: 0, livemode: false,
+            ach: FrameObjects.BankAccount(lastFour: "6789", bankVerificationStatus: .pending),
+            status: .active, payoutEligible: false
+        )
+        do {
+            session.data = try FrameNetworking.shared.jsonEncoder.encode(paymentMethod)
+            let (connectedMethod, _) = try await PaymentMethodsAPI.connectBankPaymentMethod(request: request)
+            XCTAssertEqual(connectedMethod?.id, "pm_123")
+            XCTAssertEqual(connectedMethod?.ach?.bankVerificationStatus, .pending)
+            XCTAssertEqual(connectedMethod?.payoutEligible, false)
+            XCTAssertEqual(session.lastRequest?.url?.path, "/v1/payment_methods/connect_bank")
+            XCTAssertEqual(session.lastRequest?.httpMethod, "POST")
+            let body = session.lastRequest?.httpBody.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }
+            XCTAssertEqual(body?["account"], "acc_123")
+            XCTAssertEqual(body?["connection_id"], "conn_456")
+        } catch {
+            XCTFail("Error should not be thrown")
+        }
+    }
+
+    func testConnectBankPaymentMethodNetworkError() async {
+        FrameNetworking.shared.asyncURLSession = session
+
+        let request = PaymentMethodRequest.ConnectBankPaymentMethodRequest(account: "acc_123", connectionId: "conn_456")
+        let (result, _) = (try? await PaymentMethodsAPI.connectBankPaymentMethod(request: request)) ?? (nil, nil)
+        XCTAssertNil(result)
+    }
+
+    func testDecodesBankVerificationStatusFromAPIPayload() throws {
+        let json = #"{"id":"pm_1","type":"ach","object":"payment_method","created":0,"updated":0,"livemode":false,"status":"active","payout_eligible":false,"ach":{"last_four":"6789","bank_verification_status":"not_verified"}}"#
+        let paymentMethod = try FrameNetworking.shared.jsonDecoder.decode(FrameObjects.PaymentMethod.self, from: Data(json.utf8))
+        XCTAssertEqual(paymentMethod.ach?.bankVerificationStatus, .notVerified)
+        XCTAssertEqual(paymentMethod.payoutEligible, false)
+    }
+
+    func testUnknownBankVerificationStatusDecodesAsNil() throws {
+        let json = #"{"id":"pm_1","type":"ach","object":"payment_method","created":0,"updated":0,"livemode":false,"status":"active","ach":{"bank_verification_status":"something_new"}}"#
+        let paymentMethod = try FrameNetworking.shared.jsonDecoder.decode(FrameObjects.PaymentMethod.self, from: Data(json.utf8))
+        XCTAssertNil(paymentMethod.ach?.bankVerificationStatus)
+    }
 }

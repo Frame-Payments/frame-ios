@@ -19,6 +19,7 @@ enum AccountEndpoints: FrameNetworkingEndpoints {
     case restrictAccount(accountId: String)
     case unrestrictAccount(accountId: String)
     case getPlaidLinkToken(accountId: String)
+    case getBankLinkSession(accountId: String, paymentMethodId: String?)
     case electPayoutMethod(accountId: String)
 
     var endpointURL: String {
@@ -37,6 +38,8 @@ enum AccountEndpoints: FrameNetworkingEndpoints {
             return "/v1/accounts/\(accountId)/unrestrict"
         case .getPlaidLinkToken(let accountId):
             return "/v1/accounts/\(accountId)/plaid_link_token"
+        case .getBankLinkSession(let accountId, _):
+            return "/v1/accounts/\(accountId)/bank_link_session"
         case .electPayoutMethod(let accountId):
             return "/v1/accounts/\(accountId)/elect_payout_method"
         }
@@ -66,6 +69,8 @@ enum AccountEndpoints: FrameNetworkingEndpoints {
             return queryItems
         case .searchAccounts(let email):
             return [URLQueryItem(name: "email", value: email)]
+        case .getBankLinkSession(_, let paymentMethodId):
+            return paymentMethodId.map { [URLQueryItem(name: "payment_method", value: $0)] }
         default:
             return nil
         }

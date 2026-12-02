@@ -26,4 +26,23 @@ public class AccountResponses {
             case linkToken = "link_token"
         }
     }
+
+    /// Response returned when creating a Quiltt bank-link session.
+    public struct BankLinkSessionResponse: Codable {
+        /// The token passed to the Quiltt Connector authenticate call.
+        public let sessionToken: String
+        /// The Connector identifier passed to the Connector connect call. Not a secret.
+        public let connectorId: String
+        /// Unix timestamp (seconds) when the session expires.
+        public let expiresAt: Int
+        /// The connection to reconnect, or `nil` when linking a new bank.
+        public let connectionId: String?
+
+        enum CodingKeys: String, CodingKey {
+            case sessionToken = "session_token"
+            case connectorId = "connector_id"
+            case expiresAt = "expires_at"
+            case connectionId = "connection_id"
+        }
+    }
 }
