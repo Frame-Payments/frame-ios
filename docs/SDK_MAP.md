@@ -39,7 +39,7 @@ regeneration, so architectural notes belong there.
 
 ## Public API inventory
 
-**1753 public symbols** across 153 files in 2 modules.
+**1754 public symbols** across 153 files in 2 modules.
 
 | Kind | Count |
 |------|-------|
@@ -53,10 +53,10 @@ regeneration, so architectural notes belong there.
 | Methods | 306 |
 | Properties (var) | 281 |
 | Properties (let) | 344 |
-| Enum cases | 314 |
-| **Total** | **1753** |
+| Enum cases | 315 |
+| **Total** | **1754** |
 
-### `Frame` — 1539 public symbols
+### `Frame` — 1540 public symbols
 
 Core SDK: networking for every Frame API resource, checkout, cart, and deposit UI, theming, validation, and the Apple Pay surface.
 
@@ -1405,7 +1405,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-#### Networking/PaymentMethods (120)
+#### Networking/PaymentMethods (121)
 
 <details><summary><code>ApplePayAPI.swift</code> — 3 symbols</summary>
 
@@ -1447,7 +1447,7 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 
 </details>
 
-<details><summary><code>PaymentMethodObjects.swift</code> — 55 symbols</summary>
+<details><summary><code>PaymentMethodObjects.swift</code> — 56 symbols</summary>
 
 [`Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift`](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift)
 
@@ -1457,57 +1457,58 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | `FrameObjects.PaymentMethodStatus` | enum | `enum PaymentMethodStatus: String, Codable, Sendable` | [14](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L14) |
 | `FrameObjects.PaymentMethodStatus.active` | case | `case active` | [16](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L16) |
 | `FrameObjects.PaymentMethodStatus.blocked` | case | `case blocked` | [18](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L18) |
-| `FrameObjects.PaymentRequestType` | enum | `enum PaymentRequestType: String, Codable, Sendable` | [22](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L22) |
-| `FrameObjects.PaymentRequestType.card` | case | `case card` | [24](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L24) |
-| `FrameObjects.PaymentRequestType.ach` | case | `case ach` | [26](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L26) |
-| `FrameObjects.PaymentAccountType` | enum | `enum PaymentAccountType: String, Codable, Sendable, CaseIterable` | [30](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L30) |
-| `FrameObjects.PaymentAccountType.checking` | case | `case checking` | [32](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L32) |
-| `FrameObjects.PaymentAccountType.savings` | case | `case savings` | [34](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L34) |
-| `FrameObjects.BankVerificationStatus` | enum | `enum BankVerificationStatus: String, Codable, Sendable, Equatable` | [38](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L38) |
-| `FrameObjects.BankVerificationStatus.pending` | case | `case pending` | [40](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L40) |
-| `FrameObjects.BankVerificationStatus.notVerified` | case | `case notVerified =` | [42](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L42) |
-| `FrameObjects.BankVerificationStatus.verified` | case | `case verified` | [44](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L44) |
-| `FrameObjects.BankVerificationStatus.unverifiable` | case | `case unverifiable` | [46](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L46) |
-| `FrameObjects.PaymentMethod` | struct | `struct PaymentMethod: Codable, Sendable, Identifiable, Equatable` | [50](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L50) |
-| `FrameObjects.PaymentMethod.id` | let | `let id: String` | [52](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L52) |
-| `FrameObjects.PaymentMethod.customerId` | var | `var customerId: String?` | [54](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L54) |
-| `FrameObjects.PaymentMethod.billing` | var | `var billing: BillingAddress?` | [56](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L56) |
-| `FrameObjects.PaymentMethod.type` | let | `let type: PaymentRequestType` | [58](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L58) |
-| `FrameObjects.PaymentMethod.object` | let | `let object: String` | [60](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L60) |
-| `FrameObjects.PaymentMethod.created` | let | `let created: Int` | [62](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L62) |
-| `FrameObjects.PaymentMethod.updated` | let | `let updated: Int` | [64](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L64) |
-| `FrameObjects.PaymentMethod.livemode` | let | `let livemode: Bool` | [66](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L66) |
-| `FrameObjects.PaymentMethod.card` | var | `var card: PaymentCard?` | [68](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L68) |
-| `FrameObjects.PaymentMethod.ach` | var | `var ach: BankAccount?` | [70](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L70) |
-| `FrameObjects.PaymentMethod.status` | let | `let status: PaymentMethodStatus` | [72](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L72) |
-| `FrameObjects.PaymentMethod.payoutEligible` | var | `var payoutEligible: Bool?` | [74](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L74) |
-| `FrameObjects.PaymentMethod.init` | init | `init (id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bo…` | [91](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L91) |
-| `FrameObjects.BillingAddress` | struct | `struct BillingAddress: Codable, Sendable, Equatable` | [114](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L114) |
-| `FrameObjects.BillingAddress.city` | var | `var city: String?` | [116](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L116) |
-| `FrameObjects.BillingAddress.country` | var | `var country: String?` | [118](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L118) |
-| `FrameObjects.BillingAddress.state` | var | `var state: String?` | [120](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L120) |
-| `FrameObjects.BillingAddress.postalCode` | var | `var postalCode: String` | [122](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L122) |
-| `FrameObjects.BillingAddress.addressLine1` | var | `var addressLine1: String?` | [124](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L124) |
-| `FrameObjects.BillingAddress.addressLine2` | var | `var addressLine2: String?` | [126](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L126) |
-| `FrameObjects.BillingAddress.init` | init | `init (city: String? = nil, country: String? = nil, state: String? = nil, postalCode: String, addressLine1: String? = nil, addressLine2: String? = nil)` | [137](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L137) |
-| `FrameObjects.PaymentCard` | struct | `struct PaymentCard: Codable, Sendable, Equatable` | [155](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L155) |
-| `FrameObjects.PaymentCard.brand` | let | `let brand: String` | [157](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L157) |
-| `FrameObjects.PaymentCard.lastFourDigits` | let | `let lastFourDigits: String` | [171](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L171) |
-| `FrameObjects.PaymentCard.init` | init | `init (brand: String, expirationMonth: String? = nil, expirationYear: String? = nil, issuer: String? = nil, currency: String?, segment: String? = nil, type: Str…` | [187](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L187) |
-| `FrameObjects.Wallet` | struct | `struct Wallet: Codable, Sendable, Equatable` | [209](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L209) |
-| `FrameObjects.Wallet.type` | let | `let type: WalletType` | [211](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L211) |
-| `FrameObjects.Wallet.init` | init | `init (type: WalletType, dynamicLast4: String? = nil)` | [220](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L220) |
-| `FrameObjects.WalletType` | enum | `enum WalletType: String, Codable, Sendable, Equatable` | [232](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L232) |
-| `FrameObjects.WalletType.applePay` | case | `case applePay =` | [234](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L234) |
-| `FrameObjects.WalletType.googlePay` | case | `case googlePay =` | [236](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L236) |
-| `FrameObjects.BankAccount` | struct | `struct BankAccount: Codable, Sendable, Equatable` | [240](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L240) |
-| `FrameObjects.BankAccount.accountType` | var | `var accountType: FrameObjects.PaymentAccountType?` | [242](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L242) |
-| `FrameObjects.BankAccount.accountNumber` | var | `var accountNumber: String?` | [244](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L244) |
-| `FrameObjects.BankAccount.routingNumber` | var | `var routingNumber: String?` | [246](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L246) |
-| `FrameObjects.BankAccount.bankName` | var | `var bankName: String?` | [248](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L248) |
-| `FrameObjects.BankAccount.lastFour` | var | `var lastFour: String?` | [250](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L250) |
-| `FrameObjects.BankAccount.bankVerificationStatus` | var | `var bankVerificationStatus: BankVerificationStatus?` | [252](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L252) |
-| `FrameObjects.BankAccount.init` | init | `init (accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: Strin…` | [263](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L263) |
+| `FrameObjects.PaymentMethodStatus.detached` | case | `case detached` | [20](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L20) |
+| `FrameObjects.PaymentRequestType` | enum | `enum PaymentRequestType: String, Codable, Sendable` | [24](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L24) |
+| `FrameObjects.PaymentRequestType.card` | case | `case card` | [26](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L26) |
+| `FrameObjects.PaymentRequestType.ach` | case | `case ach` | [28](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L28) |
+| `FrameObjects.PaymentAccountType` | enum | `enum PaymentAccountType: String, Codable, Sendable, CaseIterable` | [32](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L32) |
+| `FrameObjects.PaymentAccountType.checking` | case | `case checking` | [34](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L34) |
+| `FrameObjects.PaymentAccountType.savings` | case | `case savings` | [36](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L36) |
+| `FrameObjects.BankVerificationStatus` | enum | `enum BankVerificationStatus: String, Codable, Sendable, Equatable` | [40](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L40) |
+| `FrameObjects.BankVerificationStatus.pending` | case | `case pending` | [42](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L42) |
+| `FrameObjects.BankVerificationStatus.notVerified` | case | `case notVerified =` | [44](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L44) |
+| `FrameObjects.BankVerificationStatus.verified` | case | `case verified` | [46](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L46) |
+| `FrameObjects.BankVerificationStatus.unverifiable` | case | `case unverifiable` | [48](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L48) |
+| `FrameObjects.PaymentMethod` | struct | `struct PaymentMethod: Codable, Sendable, Identifiable, Equatable` | [52](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L52) |
+| `FrameObjects.PaymentMethod.id` | let | `let id: String` | [54](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L54) |
+| `FrameObjects.PaymentMethod.customerId` | var | `var customerId: String?` | [56](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L56) |
+| `FrameObjects.PaymentMethod.billing` | var | `var billing: BillingAddress?` | [58](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L58) |
+| `FrameObjects.PaymentMethod.type` | let | `let type: PaymentRequestType` | [60](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L60) |
+| `FrameObjects.PaymentMethod.object` | let | `let object: String` | [62](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L62) |
+| `FrameObjects.PaymentMethod.created` | let | `let created: Int` | [64](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L64) |
+| `FrameObjects.PaymentMethod.updated` | let | `let updated: Int` | [66](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L66) |
+| `FrameObjects.PaymentMethod.livemode` | let | `let livemode: Bool` | [68](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L68) |
+| `FrameObjects.PaymentMethod.card` | var | `var card: PaymentCard?` | [70](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L70) |
+| `FrameObjects.PaymentMethod.ach` | var | `var ach: BankAccount?` | [72](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L72) |
+| `FrameObjects.PaymentMethod.status` | let | `let status: PaymentMethodStatus` | [74](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L74) |
+| `FrameObjects.PaymentMethod.payoutEligible` | var | `var payoutEligible: Bool?` | [76](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L76) |
+| `FrameObjects.PaymentMethod.init` | init | `init (id: String, customerId: String? = nil, billing: BillingAddress? = nil, type: PaymentRequestType, object: String, created: Int, updated: Int, livemode: Bo…` | [93](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L93) |
+| `FrameObjects.BillingAddress` | struct | `struct BillingAddress: Codable, Sendable, Equatable` | [116](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L116) |
+| `FrameObjects.BillingAddress.city` | var | `var city: String?` | [118](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L118) |
+| `FrameObjects.BillingAddress.country` | var | `var country: String?` | [120](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L120) |
+| `FrameObjects.BillingAddress.state` | var | `var state: String?` | [122](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L122) |
+| `FrameObjects.BillingAddress.postalCode` | var | `var postalCode: String` | [124](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L124) |
+| `FrameObjects.BillingAddress.addressLine1` | var | `var addressLine1: String?` | [126](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L126) |
+| `FrameObjects.BillingAddress.addressLine2` | var | `var addressLine2: String?` | [128](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L128) |
+| `FrameObjects.BillingAddress.init` | init | `init (city: String? = nil, country: String? = nil, state: String? = nil, postalCode: String, addressLine1: String? = nil, addressLine2: String? = nil)` | [139](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L139) |
+| `FrameObjects.PaymentCard` | struct | `struct PaymentCard: Codable, Sendable, Equatable` | [157](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L157) |
+| `FrameObjects.PaymentCard.brand` | let | `let brand: String` | [159](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L159) |
+| `FrameObjects.PaymentCard.lastFourDigits` | let | `let lastFourDigits: String` | [173](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L173) |
+| `FrameObjects.PaymentCard.init` | init | `init (brand: String, expirationMonth: String? = nil, expirationYear: String? = nil, issuer: String? = nil, currency: String?, segment: String? = nil, type: Str…` | [189](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L189) |
+| `FrameObjects.Wallet` | struct | `struct Wallet: Codable, Sendable, Equatable` | [211](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L211) |
+| `FrameObjects.Wallet.type` | let | `let type: WalletType` | [213](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L213) |
+| `FrameObjects.Wallet.init` | init | `init (type: WalletType, dynamicLast4: String? = nil)` | [222](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L222) |
+| `FrameObjects.WalletType` | enum | `enum WalletType: String, Codable, Sendable, Equatable` | [234](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L234) |
+| `FrameObjects.WalletType.applePay` | case | `case applePay =` | [236](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L236) |
+| `FrameObjects.WalletType.googlePay` | case | `case googlePay =` | [238](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L238) |
+| `FrameObjects.BankAccount` | struct | `struct BankAccount: Codable, Sendable, Equatable` | [242](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L242) |
+| `FrameObjects.BankAccount.accountType` | var | `var accountType: FrameObjects.PaymentAccountType?` | [244](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L244) |
+| `FrameObjects.BankAccount.accountNumber` | var | `var accountNumber: String?` | [246](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L246) |
+| `FrameObjects.BankAccount.routingNumber` | var | `var routingNumber: String?` | [248](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L248) |
+| `FrameObjects.BankAccount.bankName` | var | `var bankName: String?` | [250](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L250) |
+| `FrameObjects.BankAccount.lastFour` | var | `var lastFour: String?` | [252](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L252) |
+| `FrameObjects.BankAccount.bankVerificationStatus` | var | `var bankVerificationStatus: BankVerificationStatus?` | [254](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L254) |
+| `FrameObjects.BankAccount.init` | init | `init (accountType: FrameObjects.PaymentAccountType? = nil, accountNumber: String? = nil, routingNumber: String? = nil, bankName: String? = nil, lastFour: Strin…` | [265](../Sources/Frame/Networking/PaymentMethods/PaymentMethodObjects.swift#L265) |
 
 </details>
 

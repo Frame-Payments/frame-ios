@@ -16,6 +16,8 @@ public class FrameObjects {
         case active
         /// The payment method has been blocked and cannot be used for transactions.
         case blocked
+        /// The payment method has been detached from its account.
+        case detached
     }
 
     /// The funding instrument type associated with a payment request.

@@ -341,6 +341,12 @@ final class PaymentMethodsAPITests: XCTestCase {
         XCTAssertEqual(paymentMethod.payoutEligible, false)
     }
 
+    func testDecodesDetachedPaymentMethodStatus() throws {
+        let json = #"{"id":"pm_1","type":"ach","object":"payment_method","created":0,"updated":0,"livemode":false,"status":"detached"}"#
+        let paymentMethod = try FrameNetworking.shared.jsonDecoder.decode(FrameObjects.PaymentMethod.self, from: Data(json.utf8))
+        XCTAssertEqual(paymentMethod.status, .detached)
+    }
+
     func testUnknownBankVerificationStatusDecodesAsNil() throws {
         let json = #"{"id":"pm_1","type":"ach","object":"payment_method","created":0,"updated":0,"livemode":false,"status":"active","ach":{"bank_verification_status":"something_new"}}"#
         let paymentMethod = try FrameNetworking.shared.jsonDecoder.decode(FrameObjects.PaymentMethod.self, from: Data(json.utf8))
