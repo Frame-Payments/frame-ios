@@ -13,6 +13,7 @@ struct MethodOptionRow: View {
 
     let iconName: String
     let title: String
+    var isLoading: Bool = false
     var action: () -> Void
 
     var body: some View {
@@ -28,12 +29,16 @@ struct MethodOptionRow: View {
                     .font(theme.fonts.body)
                     .foregroundStyle(theme.colors.textPrimary)
                 Spacer()
-                Image("right-chevron", bundle: FrameResources.module)
-                    .resizable()
-                    .renderingMode(.template)
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 12, height: 12)
-                    .foregroundStyle(theme.colors.textSecondary)
+                if isLoading {
+                    ProgressView()
+                } else {
+                    Image("right-chevron", bundle: FrameResources.module)
+                        .resizable()
+                        .renderingMode(.template)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 12, height: 12)
+                        .foregroundStyle(theme.colors.textSecondary)
+                }
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 56)
@@ -48,5 +53,6 @@ struct MethodOptionRow: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(isLoading)
     }
 }

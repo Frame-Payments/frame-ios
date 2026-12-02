@@ -17,6 +17,7 @@ struct AddPayoutMethodView: View {
     @State private var accountTypeString: String = FrameObjects.PaymentAccountType.checking.rawValue.capitalized
     @State private var showAccountTypePicker: Bool = false
     @State private var showManualForm: Bool = false
+    @State private var isOpeningBankLink: Bool = false
 
     init(onboardingContainerViewModel: OnboardingContainerViewModel) {
         self._onboardingContainerViewModel = StateObject(wrappedValue: onboardingContainerViewModel)
@@ -55,13 +56,16 @@ struct AddPayoutMethodView: View {
             VStack(alignment: .leading, spacing: theme.spacing.formBlock) {
                 MethodOptionRow(
                     iconName: "connect-bank-account-icon",
-                    title: "Connect a bank account"
+                    title: "Connect a bank account",
+                    isLoading: isOpeningBankLink
                 ) {
                     guard let presenter = UIApplication.shared.topViewController else { return }
                     Task {
+                        isOpeningBankLink = true
                         await onboardingContainerViewModel.openQuilttConnector(from: presenter) {
                             self.dismiss()
                         }
+                        isOpeningBankLink = false
                     }
                 }
 
