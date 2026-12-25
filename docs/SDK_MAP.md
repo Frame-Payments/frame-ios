@@ -229,16 +229,16 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | Symbol | Kind | Declaration | Line |
 |--------|------|-------------|------|
 | `SessionManagerError` | enum | `enum SessionManagerError: Error, Equatable` | [6](../Sources/Frame/Networking/SonarSessionManager.swift#L6) |
-| `SessionManagerError.missingVisitorId` | case | `case missingVisitorId` | [12](../Sources/Frame/Networking/SonarSessionManager.swift#L12) |
-| `SessionManagerError.requestFailed` | case | `case requestFailed(NetworkingError)` | [15](../Sources/Frame/Networking/SonarSessionManager.swift#L15) |
-| `SessionManager` | actor | `actor SessionManager` | [30](../Sources/Frame/Networking/SonarSessionManager.swift#L30) |
-| `SessionManager.shared` | let | `let shared = SessionManager()` | [32](../Sources/Frame/Networking/SonarSessionManager.swift#L32) |
-| `SessionManager.init` | init | `init (storage: SessionStorage = UserDefaultsSessionStorage())` | [68](../Sources/Frame/Networking/SonarSessionManager.swift#L68) |
-| `SessionManager.ensureSession` | func | `func ensureSession(accountId: String) async throws -> SessionId` | [81](../Sources/Frame/Networking/SonarSessionManager.swift#L81) |
-| `SessionManager.initializeSession` | func | `func initializeSession(accountId: String? = nil) async` | [114](../Sources/Frame/Networking/SonarSessionManager.swift#L114) |
-| `SessionManager.resume` | func | `func resume() async` | [178](../Sources/Frame/Networking/SonarSessionManager.swift#L178) |
-| `SessionManager.pause` | func | `func pause()` | [185](../Sources/Frame/Networking/SonarSessionManager.swift#L185) |
-| `SessionManager.refreshOnFlowEntry` | func | `func refreshOnFlowEntry(accountId: String? = nil) async` | [204](../Sources/Frame/Networking/SonarSessionManager.swift#L204) |
+| `SessionManagerError.missingVisitorId` | case | `case missingVisitorId` | [8](../Sources/Frame/Networking/SonarSessionManager.swift#L8) |
+| `SessionManagerError.requestFailed` | case | `case requestFailed(NetworkingError)` | [11](../Sources/Frame/Networking/SonarSessionManager.swift#L11) |
+| `SessionManager` | actor | `actor SessionManager` | [26](../Sources/Frame/Networking/SonarSessionManager.swift#L26) |
+| `SessionManager.shared` | let | `let shared = SessionManager()` | [28](../Sources/Frame/Networking/SonarSessionManager.swift#L28) |
+| `SessionManager.init` | init | `init (storage: SessionStorage = UserDefaultsSessionStorage())` | [64](../Sources/Frame/Networking/SonarSessionManager.swift#L64) |
+| `SessionManager.ensureSession` | func | `func ensureSession(accountId: String) async throws -> SessionId` | [77](../Sources/Frame/Networking/SonarSessionManager.swift#L77) |
+| `SessionManager.initializeSession` | func | `func initializeSession(accountId: String? = nil) async` | [110](../Sources/Frame/Networking/SonarSessionManager.swift#L110) |
+| `SessionManager.resume` | func | `func resume() async` | [174](../Sources/Frame/Networking/SonarSessionManager.swift#L174) |
+| `SessionManager.pause` | func | `func pause()` | [181](../Sources/Frame/Networking/SonarSessionManager.swift#L181) |
+| `SessionManager.refreshOnFlowEntry` | func | `func refreshOnFlowEntry(accountId: String? = nil) async` | [200](../Sources/Frame/Networking/SonarSessionManager.swift#L200) |
 
 </details>
 
@@ -2230,22 +2230,22 @@ Core SDK: networking for every Frame API resource, checkout, cart, and deposit U
 | Symbol | Kind | Declaration | Line |
 |--------|------|-------------|------|
 | `TransfersV2API` | class | `class TransfersV2API: TransfersV2Protocol, @unchecked Sendable` | [49](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L49) |
-| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, accountId: String? = nil ) async throws -> (FrameObjects…` | [86](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L86) |
-| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, checkoutClientSecret: String, accountId: String? = nil )…` | [99](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L99) |
-| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, payoutClientSecret: String, accountId: String? = nil ) a…` | [120](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L120) |
-| `TransfersV2API.getTransferWith` | func | `func getTransferWith(transferId: String) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [155](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L155) |
-| `TransfersV2API.getTransfers` | func | `func getTransfers( perPage: Int? = nil, page: Int? = nil ) async throws -> (TransferV2Responses.ListTransfersResponse?, NetworkingError?)` | [165](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L165) |
-| `TransfersV2API.updateTransfer` | func | `func updateTransfer( transferId: String, request: TransferV2Requests.UpdateTransferRequest ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [186](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L186) |
-| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjec…` | [203](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L203) |
-| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, checkoutClientSecret: String ) async throws -> (FrameObject…` | [222](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L222) |
-| `TransfersV2API.getTransferWith` | func | `func getTransferWith( transferId: String, checkoutClientSecret: String ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [239](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L239) |
-| `TransfersV2API.captureTransfer` | func | `func captureTransfer( transferId: String, request: TransferV2Requests.AmountOnlyRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjects.T…` | [255](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L255) |
-| `TransfersV2API.voidTransfer` | func | `func voidTransfer( transferId: String, idempotencyKey: String? = nil ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [273](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L273) |
-| `TransfersV2API.refundTransfer` | func | `func refundTransfer( transferId: String, request: TransferV2Requests.AmountOnlyRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjects.Tr…` | [287](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L287) |
-| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, accountId: String? = nil, completionHandler: @escaping @…` | [306](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L306) |
-| `TransfersV2API.getTransferWith` | func | `func getTransferWith( transferId: String, completionHandler: @escaping @Sendable (FrameObjects.TransferV2?, NetworkingError?) -> Void )` | [324](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L324) |
-| `TransfersV2API.getTransfers` | func | `func getTransfers( perPage: Int? = nil, page: Int? = nil, completionHandler: @escaping @Sendable (TransferV2Responses.ListTransfersResponse?, NetworkingError?)…` | [340](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L340) |
-| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, completionHandler: @escaping @Sendable (FrameObjects.Transf…` | [356](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L356) |
+| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, accountId: String? = nil ) async throws -> (FrameObjects…` | [93](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L93) |
+| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, checkoutClientSecret: String, accountId: String? = nil )…` | [106](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L106) |
+| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, payoutClientSecret: String, accountId: String? = nil ) a…` | [127](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L127) |
+| `TransfersV2API.getTransferWith` | func | `func getTransferWith(transferId: String) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [162](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L162) |
+| `TransfersV2API.getTransfers` | func | `func getTransfers( perPage: Int? = nil, page: Int? = nil ) async throws -> (TransferV2Responses.ListTransfersResponse?, NetworkingError?)` | [172](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L172) |
+| `TransfersV2API.updateTransfer` | func | `func updateTransfer( transferId: String, request: TransferV2Requests.UpdateTransferRequest ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [193](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L193) |
+| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjec…` | [210](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L210) |
+| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, checkoutClientSecret: String ) async throws -> (FrameObject…` | [229](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L229) |
+| `TransfersV2API.getTransferWith` | func | `func getTransferWith( transferId: String, checkoutClientSecret: String ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [246](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L246) |
+| `TransfersV2API.captureTransfer` | func | `func captureTransfer( transferId: String, request: TransferV2Requests.AmountOnlyRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjects.T…` | [262](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L262) |
+| `TransfersV2API.voidTransfer` | func | `func voidTransfer( transferId: String, idempotencyKey: String? = nil ) async throws -> (FrameObjects.TransferV2?, NetworkingError?)` | [280](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L280) |
+| `TransfersV2API.refundTransfer` | func | `func refundTransfer( transferId: String, request: TransferV2Requests.AmountOnlyRequest? = nil, idempotencyKey: String? = nil ) async throws -> (FrameObjects.Tr…` | [294](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L294) |
+| `TransfersV2API.createTransfer` | func | `func createTransfer( request: TransferV2Requests.CreateTransferRequest, idempotencyKey: String? = nil, accountId: String? = nil, completionHandler: @escaping @…` | [313](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L313) |
+| `TransfersV2API.getTransferWith` | func | `func getTransferWith( transferId: String, completionHandler: @escaping @Sendable (FrameObjects.TransferV2?, NetworkingError?) -> Void )` | [331](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L331) |
+| `TransfersV2API.getTransfers` | func | `func getTransfers( perPage: Int? = nil, page: Int? = nil, completionHandler: @escaping @Sendable (TransferV2Responses.ListTransfersResponse?, NetworkingError?)…` | [347](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L347) |
+| `TransfersV2API.confirmTransfer` | func | `func confirmTransfer( transferId: String, request: TransferV2Requests.CreateTransferRequest? = nil, completionHandler: @escaping @Sendable (FrameObjects.Transf…` | [363](../Sources/Frame/Networking/TransfersV2/TransfersV2API.swift#L363) |
 
 </details>
 
