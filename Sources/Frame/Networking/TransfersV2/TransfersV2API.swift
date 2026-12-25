@@ -48,7 +48,7 @@ protocol TransfersV2Protocol {
 /// create authenticates with a `pyt_sess_` token minted with an amount cap.
 public class TransfersV2API: TransfersV2Protocol, @unchecked Sendable {
 
-    /// Attaches Sonar on a payment-method create. The account is the global one, or `accountId` when that is unset.
+    /// Attaches Sonar when available. The server decides whether a payment can proceed without it.
     private static func withSonarSession(
         _ request: TransferV2Requests.CreateTransferRequest,
         accountId: String?
@@ -58,9 +58,16 @@ public class TransfersV2API: TransfersV2Protocol, @unchecked Sendable {
             || request.source?.paymentMethod != nil
         guard hasPaymentSource, let resolved, !resolved.isEmpty else { return request }
 
-        var updated = request
-        updated.sonarSessionId = try await SessionManager.shared.ensureSession(accountId: resolved)
-        return updated
+        do {
+            var updated = request
+            updated.sonarSessionId = try await SessionManager.shared.ensureSession(accountId: resolved)
+            return updated
+        } catch let error as CancellationError {
+            throw error
+        } catch {
+            try Task.checkCancellation()
+            return request
+        }
     }
 
     private static func decodeTransfer(_ data: Data?) -> (FrameObjects.TransferV2?, NetworkingError?) {

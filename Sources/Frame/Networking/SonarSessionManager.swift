@@ -4,11 +4,7 @@ import Foundation
 
 /// Failures raised while establishing a Sonar fraud-detection session.
 public enum SessionManagerError: Error, Equatable {
-    /// Fingerprint returned neither a visitor id nor a sealed result, so no session can be created.
-    ///
-    /// - Note: Named for the visitor id alone because it predates sealed results and
-    ///   is public API. An activated environment withholds the visitor id normally,
-    ///   which on its own is not this error.
+    /// Missing Fingerprint identification, retained for compatibility with earlier SDK versions.
     case missingVisitorId
 
     /// The session create or update request failed.
@@ -307,7 +303,7 @@ public actor SessionManager {
     }
 
     private func createSession(accountId: String?) async throws -> SessionId {
-        let body = SessionRequestBody(identification: try await identification(), accountId: accountId)
+        let body = try await requestBody(accountId: accountId)
         return try await perform(endpoint: SonarSessionEndpoints.create, body: body)
     }
 
@@ -317,7 +313,7 @@ public actor SessionManager {
     /// A `nil` `accountId` refreshes the pre-account session in place, keeping the same session ID so
     /// the device event accumulates against it rather than against a fresh orphan.
     private func refreshSession(_ session: SessionId, accountId: String?) async throws -> SessionId {
-        let body = SessionRequestBody(identification: try await identification(), accountId: accountId)
+        let body = try await requestBody(accountId: accountId)
         do {
             let refreshed = try await perform(endpoint: SonarSessionEndpoints.update(id: session), body: body)
             AccountEventEmitter.emit(name: .fraudSessionRefreshed, screen: .checkout)
@@ -363,14 +359,12 @@ public actor SessionManager {
     /// payload is a rejected payload — sharpest on a device that suspends and
     /// resumes hours later.
     ///
-    /// An empty visitor id is not a failure on its own. An activated Fingerprint
-    /// environment withholds it by design and identifies by sealed result instead,
-    /// so this only throws when neither is present.
-    private func identification() async throws -> FingerprintIdentification {
-        guard let identification = try? await FingerprintManager.identify(timeout: Self.visitorIdTimeout),
-              identification.isUsable else {
-            throw SessionManagerError.missingVisitorId
+    private func requestBody(accountId: String?) async throws -> SessionRequestBody {
+        if let identification = try? await FingerprintManager.identify(timeout: Self.visitorIdTimeout),
+           identification.isUsable {
+            return SessionRequestBody(identification: identification, accountId: accountId)
         }
-        return identification
+        try Task.checkCancellation()
+        return SessionRequestBody(fingerprintVisitorId: "", accountId: accountId)
     }
 }

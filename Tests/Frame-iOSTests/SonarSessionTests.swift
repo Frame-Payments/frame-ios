@@ -711,15 +711,14 @@ final class LaunchBindingTests: XCTestCase {
         XCTAssertNil(storage.get(accountId: nil), "No unscoped session should be left behind.")
     }
 
-    /// Launch must never throw into `initialize`'s `Task`; failures are swallowed by design.
-    func testNeverThrowsWhenTheVisitorIdIsUnavailable() async {
-        // No usable identification: Fingerprint answered with neither a visitor id nor a
-        // sealed result, which is the one case that still fails the request.
+    func testLaunchCreatesSessionWhenFingerprintIdentificationIsUnavailable() async {
         FingerprintManager.identificationOverride = { nil }
-        let failing = SessionManager(storage: storage)
 
-        await failing.bindSessionAtLaunch(accountId: "acc_1")
-        await failing.bindSessionAtLaunch(accountId: nil)
+        await manager.bindSessionAtLaunch(accountId: "acc_1")
+
+        XCTAssertEqual(recorder.paths, ["/v1/charge_sessions"])
+        XCTAssertEqual(recorder.accountIds, ["acc_1"])
+        XCTAssertNotNil(storage.get(accountId: "acc_1"))
     }
 }
 

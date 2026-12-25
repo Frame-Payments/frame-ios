@@ -274,8 +274,7 @@ final class TransfersV2APITests: XCTestCase {
         XCTAssertEqual(transfer.id, "tr_v2_1")
     }
 
-    /// Swallowed `ensureSession` used to POST a charge with no shopper IP for Sift.
-    func testPaymentCreateFailsWhenSonarSessionCannotAttach() async {
+    func testCheckoutSubmitsPaymentWhenFingerprintIsUnavailable() async throws {
         let savedSession = FrameNetworking.shared.asyncURLSession
         let recorder = MockURLAsyncSession(
             data: try? JSONEncoder().encode(transferResponse),
@@ -303,23 +302,22 @@ final class TransfersV2APITests: XCTestCase {
             UserDefaultsSessionStorage().clear(accountId: accountId)
         }
 
-        do {
-            _ = try await TransfersV2API.createTransfer(
-                request: makeCreateRequest(),
-                accountId: accountId
-            )
-            XCTFail("Expected SessionManagerError when ensureSession cannot attach")
-        } catch let error as SessionManagerError {
-            XCTAssertEqual(error, .missingVisitorId)
-        } catch {
-            XCTFail("Expected SessionManagerError, got \(error)")
-        }
-
-        XCTAssertNotEqual(
-            recorder.lastRequest?.url?.path,
-            "/v2/transfers",
-            "Must not POST a session-less charge"
+        let (result, error) = try await TransfersV2API.createTransfer(
+            request: makeCreateRequest(),
+            idempotencyKey: "outage-payment",
+            checkoutClientSecret: "chk_sess_live",
+            accountId: accountId
         )
+
+        XCTAssertEqual(result?.id, transferResponse.id)
+        XCTAssertNil(error)
+        let recorded = try XCTUnwrap(recorder.lastRequest)
+        XCTAssertEqual(recorded.httpMethod, "POST")
+        XCTAssertEqual(recorded.url?.path, "/v2/transfers")
+        XCTAssertEqual(recorded.value(forHTTPHeaderField: "Authorization"), "Bearer chk_sess_live")
+        XCTAssertEqual(recorded.value(forHTTPHeaderField: "Idempotency-Key"), "outage-payment")
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(recorded.httpBody)) as? [String: Any])
+        XCTAssertNil(body["sonar_session_id"])
     }
 
     /// Payouts stay session-less even when an account is resolved, so a failed identify
